@@ -144,10 +144,11 @@ export function buildPurchaseMail(
 export function buildNewsletterConfirmMail(to: string, firstName: string, link: string): Mail {
   return {
     to,
-    subject: "Please confirm your newsletter subscription",
+    subject: "One click to confirm your newsletter subscription",
     text: body(firstName, [
-      `You asked to receive the Onboard Germany newsletter with job search tips and news. Please confirm your subscription:\n${link}`,
-      "If you did not ask for this, simply ignore this email. You will not receive the newsletter.",
+      "Great to have you on board! Thank you for signing up for our newsletter with job search tips and news.",
+      `Please confirm your email address with one click, so we know it's really you:\n${link}`,
+      "If you did not sign up, simply ignore this email. You will not receive the newsletter.",
     ]),
   };
 }
