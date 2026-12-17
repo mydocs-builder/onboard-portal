@@ -139,8 +139,8 @@ export function buildPurchaseMail(
 }
 
 // Bestätigung des Newsletters (Double-Opt-in). Erst der Klick auf den Link bestellt den Newsletter.
-// Wortlaut von Patrick freigegeben (5. Oktober 2026). Die Mail darf keine Werbung enthalten und
-// deshalb nichts außer der Bitte um Bestätigung; keine weiteren Inhalte ergänzen.
+// Wortlaut von Patrick freigegeben (5. Oktober 2026). Erlaubt sind Dank und die Bitte um Bestätigung;
+// Werbung für Inhalte oder Angebote darf die Mail nicht enthalten.
 export function buildNewsletterConfirmMail(to: string, firstName: string, link: string): Mail {
   return {
     to,
