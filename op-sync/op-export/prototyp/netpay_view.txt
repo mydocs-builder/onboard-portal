@@ -1,0 +1,30 @@
+netpay = head('Job search', 'Salary and net pay',
+               'German job offers name the gross salary per year. This calculator gives you an estimate of what is left each month after tax and social security.') + '''
+  <main class="main"><div class="grid">
+      <section class="card c8 accent">
+        <div class="ch"><h2>Your estimate</h2><span class="tag ok2">Estimate</span></div>
+        <div class="calc">
+          <label>Gross salary per year<span class="inp"><input id="np-gross" type="number" min="0" step="500" value="52000"><em>EUR</em></span></label>
+          <label>Tax class<select id="np-class"><option value="1">I · single</option><option value="3">III · married, partner earns little or nothing</option><option value="4">IV · married, both earn similar amounts</option><option value="5">V · married, partner in class III</option></select></label>
+          <label>Church tax<select id="np-church"><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label>Children<select id="np-kids"><option value="0">No</option><option value="1">Yes</option></select></label>
+        </div>
+        <div class="npres">
+          <div><div class="k2">Net per month</div><div class="bignum" id="np-month">-</div></div>
+          <div><div class="k2">Net per year</div><div class="bignum sm" id="np-year">-</div></div>
+        </div>
+        <table class="nptab"><thead><tr><th></th><th>Per year</th><th>Per month</th></tr></thead><tbody id="np-rows"></tbody></table>
+        <p class="src">Estimate with statutory health insurance and the average additional contribution. Your payslip can differ, for example because of your health insurer's own additional contribution or allowances. General information, not tax advice. We do not say which tax class suits you. · Prototype: calculated with 2025 values</p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>State salary expectations as gross per year. That is how German employers compare offers.</li>
+          <li>Tax classes III, IV and V only apply to married couples. Single people are in class I.</li>
+        </ul>
+        <div class="ch" style="margin-top:28px"><h2>Read next</h2></div>
+        <ul class="guides">
+          <li><a href="#">Salary guide: what to ask for</a><span>Guide</span></li>
+        </ul>
+      </section>
+  </div></main>'''

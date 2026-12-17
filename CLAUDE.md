@@ -94,6 +94,8 @@ Bei Widersprüchen gilt `datenmodell.md` vor `umfang-phase-1.md`. Unklares nachf
 
 Gebaut ist alles bis Schritt 6. 606 pgTAP-Tests und 75 Tests der Frontend-Logik (Vitest) laufen durch. Den gebauten Stand beschreiben `docs/datenmodell.md` (Datenbank) und `docs/frontend.md` (Frontend, Entscheidungen, Abweichungen vom Prototyp, bekannte Lücken). Vor der Arbeit an einem Bereich dort nachlesen.
 
+**Hintergrund seit Oktober (kein Bauauftrag):** `op-sync/op-export/entscheidungen/LIESMICH.md` und die Dateien daneben sind Kopien aus dem Claude-Projekt mit Entscheidungen und Ideen bis Dezember 2026 (unter anderem: Germany Immigration Call und Digital Guide eingestellt, Anrechnung von 29 € ersetzt, erst Website, dann Portal). Sie sind Hintergrund, noch kein Auftrag; die gesammelte Übergabe kommt von Patrick. Nicht bearbeiten, gültig ist die Fassung im Projekt. Widersprechen sie `docs/` oder dieser Datei, Patrick fragen.
+
 **Nächster Schritt: Schritt 7, Admin-Bereich.** Er beginnt nicht mit Code: Zuerst entwirft Patrick die Pflegemasken mit Claude im Prototyp. Was dazugehört, steht oben im Fahrplan.
 
 **In der Sitzung vom 5. Oktober gebaut**
@@ -111,7 +113,7 @@ Gebaut ist alles bis Schritt 6. 606 pgTAP-Tests und 75 Tests der Frontend-Logik 
 - Neue Funktionen sind für niemanden ausführbar, bis ein `grant execute` dasteht (Standardrechte sind entzogen). Besucher dürfen nur `registration_info()` aufrufen; jede Tabelle braucht mindestens eine ausdrückliche Regel. Beides prüft `supabase/tests/01_schema.sql`.
 - Nach jeder Migration `npm run db:types` ausführen, `docs/datenmodell.md` nachtragen und Tests ergänzen. Änderungen am Frontend in `docs/frontend.md` nachtragen.
 - `.env` enthält Patricks Stripe-Testschlüssel. Werte nicht auslesen oder anzeigen; nur prüfen, ob sie gesetzt sind.
-- Mailtexte sind von Patrick freigegeben; Änderungen am Wortlaut nur nach Rücksprache. Das gilt für `supabase/functions/_shared/emails.ts` (reiner Text) und `supabase/templates/` (Supabase Auth). Die Bestätigungsmail zum Newsletter darf keine Werbung und keine weiteren Inhalte enthalten.
+- Mailtexte sind von Patrick freigegeben; Änderungen am Wortlaut nur nach Rücksprache. Das gilt für `supabase/functions/_shared/emails.ts` (reiner Text) und `supabase/templates/` (Supabase Auth). Die Bestätigungsmail zum Newsletter darf Dank und die Bitte um Bestätigung enthalten, aber keine Werbung für Inhalte oder Angebote.
 - Neue Wortlaute für das Portal (Häkchen, rechtliche Hinweise) nicht selbst festlegen: als Entwurf kennzeichnen und Patrick vorlegen.
 
 **Lokale Arbeit** (Befehle und Schritte in `README.md`)
@@ -153,6 +155,7 @@ Gebaut ist alles bis Schritt 6. 606 pgTAP-Tests und 75 Tests der Frontend-Logik 
 - [ ] **Umsatzsteuer** bei digitalen Leistungen ins Ausland (OSS) geklärt
 - [ ] **Zustimmungstext:** geprüfter Wortlaut angelegt und aktiv geschaltet
 - [ ] **Einwilligungstexte für Newsletter und Talentpool:** Die Wortlaute der beiden Häkchen sind Entwürfe aus dem Prototyp (lokal in `supabase/seed.sql`). Mit den Rechtstexten prüfen und die geprüften Fassungen im Admin-Bereich anlegen und aktiv schalten; ohne aktive Fassung zeigt das Portal das jeweilige Häkchen nicht an. Dabei auch klären, ob der Nachweis einer Einwilligung nach der Löschung des Kontos aufbewahrt werden muss (heute wird er mitgelöscht)
+- [ ] **Newsletter-Bestätigungsmail:** Text der Bestätigungsmail (`buildNewsletterConfirmMail` in `supabase/functions/_shared/emails.ts`) mit den Rechtstexten prüfen
 - [ ] **Partnerangebote:** Kennzeichnungstext der Partnerlinks prüfen; vor Versicherungsempfehlungen mit Provision die Erlaubnispflicht klären
 - [ ] **Rechtstexte:** Nutzungsbedingungen, Datenschutzerklärung und Widerrufsbelehrung für das Portal geprüft
 - [ ] **Mailversand:** Transaktionsmails bei rapidmail geklärt, SMTP-Daten auf dem Server, Absenderdomain bestätigt

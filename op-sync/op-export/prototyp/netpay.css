@@ -1,0 +1,14 @@
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:680px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.calc input,.calc select{font:400 16px 'Inter',sans-serif;color:var(--navy);border:1px solid #8A93A3;background:#fff;padding:10px 12px;min-height:44px;border-radius:0;width:100%}
+.calc .inp{display:flex;align-items:center;gap:8px}.calc .inp em{font-style:normal;color:var(--grey)}
+.npres{display:flex;gap:48px;margin:30px 0 18px;flex-wrap:wrap}
+.bignum.sm{font-size:34px}
+.nptab{width:100%;max-width:680px;border-collapse:collapse;font-size:15px}
+.nptab th{font:600 12px 'Inter',sans-serif;letter-spacing:1.3px;text-transform:uppercase;text-align:right;padding:0 0 10px;border-bottom:2px solid var(--teal)}
+.nptab th:first-child{text-align:left}
+.nptab td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.nptab td:first-child{text-align:left}
+.nptab tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
+.nptab tr.gross td{font-weight:500}
+@media (max-width:700px){.calc{grid-template-columns:1fr}}

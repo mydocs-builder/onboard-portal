@@ -1,0 +1,21 @@
+missions = head('Find your route', 'German missions abroad',
+                'You apply for your visa at the German embassy or consulate responsible for your place of residence. Search by country or city.') + '''
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <label class="msearch"><span class="sr">Search country or city</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="m-q" type="search" placeholder="Country or city, e.g. Brazil or Recife" autocomplete="off">
+        </label>
+        <p class="mcount" id="m-count"></p>
+        <div id="m-list" class="mlist"></div>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>The mission responsible for you depends on where you live, not on your nationality.</li>
+          <li>In countries with several missions, each one covers its own region. The mission website shows which.</li>
+          <li>Visa appointments are booked through the mission website.</li>
+        </ul>
+        <p class="src">Source: Federal Foreign Office (Auswärtiges Amt). The links lead to the mission websites.</p>
+      </section>
+  </div></main>\'\'\'

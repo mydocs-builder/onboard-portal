@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate portal · Entwurf F: Portal mit Stufe 0 und Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Spectral:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F44;--navy2:#13294F;--cream:#FFFCF3;--sand:#F5F1E6;--teal:#49E2E2;--teal-soft:#DDF9F9;--grey:#5A6473;--line:#E2E6EC;--line2:#D8D3C4;--side:#AEB8C8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:'Inter',system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.5}
+a{color:var(--navy)}
+button{font-family:inherit;color:var(--navy);cursor:pointer}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+
+/* Dunkle Seitenleiste */
+.side{background:var(--navy);color:#fff;padding:26px 0 30px}
+.sidein{position:sticky;top:0}
+.brand{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:20px;line-height:1.1;padding:0 24px 30px}
+.brand span{display:block;font:600 10px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-top:4px}
+.grp{font:600 11px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--side);padding:22px 24px 6px}
+.nav{display:flex;align-items:center;gap:12px;padding:9px 24px 9px 21px;border-left:3px solid transparent;color:#E8ECF2;text-decoration:none;font-size:15px;font-weight:400;min-height:40px}
+.nav svg{flex:0 0 18px;color:var(--side)}
+.nav:hover{background:var(--navy2)}
+.nav.on{border-left-color:var(--teal);background:var(--navy2);color:#fff;font-weight:500}
+.nav.on svg{color:var(--teal)}
+.nav .lk{margin-left:auto;font:600 10px 'Inter',sans-serif;letter-spacing:1px;color:var(--side);border:1px solid #3A4C6E;padding:1px 5px}
+.nav .badge{margin-left:auto;background:var(--teal);color:var(--navy);font:600 11px 'Inter',sans-serif;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+
+/* Kopfleiste */
+.bar{display:flex;align-items:center;gap:20px;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--cream)}
+.search{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--sand);padding:0 14px;min-height:44px;color:var(--grey);font-size:15px}
+.bar .sp{flex:1}
+.pill{font:600 12px 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;background:var(--teal-soft);padding:6px 10px}
+.up{font-weight:500;font-size:15px;text-underline-offset:3px}
+.lang{font-size:14px}.lang b{font-weight:600;border-bottom:2px solid var(--teal)}
+.ini{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--teal-soft);font-weight:600}
+
+/* Inhalt */
+.hero{background:transparent;padding:44px 40px 0}
+.main{padding:40px 40px 100px;max-width:1320px}
+.hi{max-width:1240px}
+.date{font:600 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+h1{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:42px;line-height:1.15;margin:0}
+.hi p{margin:10px 0 0;font-size:18px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.card{background:var(--cream);border:1px solid var(--line);padding:26px 28px 28px}
+.card.accent{}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c12{grid-column:span 12}.c6{grid-column:span 6}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.ch h2{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:22px;margin:0}
+.ch a,.ch span{font-size:14px;color:var(--grey)}
+.ch a{color:var(--navy);font-weight:500;text-underline-offset:3px}
+
+/* Heute */
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0;padding-top:4px}
+.box{width:22px;height:22px;border:2px solid var(--line2);margin-top:2px;background:var(--cream)}
+.todo .t{font-weight:500;font-size:16px}
+.todo .d{font-size:14px;color:var(--grey);margin-top:2px}
+.tag{font:600 11px 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1px solid var(--line2);color:var(--grey)}
+.tag.late{background:var(--teal-soft);color:var(--navy);border-color:var(--teal)}
+.tag.today{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.act{margin-top:4px;display:flex;gap:16px;font-size:14px}
+.act a{font-weight:500;text-underline-offset:3px}
+
+/* Profilstand */
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.ring{display:flex;align-items:center;gap:14px;text-decoration:none}
+.ring svg{flex:0 0 64px}
+.ring .n{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:20px;line-height:1}
+.ring .l{font-size:14px;color:var(--grey);margin-top:3px}
+.hint{font-size:14px;border-left:3px solid var(--teal);padding-left:12px;margin:24px 0 0}
+
+/* Bewerbungs-Pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.col{background:var(--sand);padding:14px 14px 16px;min-height:150px}
+.col h3{font:600 12px 'Inter',sans-serif;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 12px;display:flex;justify-content:space-between}
+.col h3 b{font-weight:600;color:var(--grey)}
+.job{background:var(--cream);border:1px solid var(--line);padding:10px 12px;font-size:14px;margin-bottom:8px}
+.job strong{display:block;font-weight:600;font-size:14px}
+.job span{color:var(--grey)}
+.job.due{border-left:3px solid var(--teal)}
+.empty{font-size:14px;color:var(--grey);border:1px dashed var(--line2);padding:12px;text-align:center}
+.limit{font-size:14px;color:var(--grey);margin-top:16px}
+
+/* Plus-Bereich */
+.locked{position:relative;overflow:hidden}
+.rows{filter:blur(3px);opacity:.6;pointer-events:none;user-select:none}
+.rows div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.over{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.over p{margin:0 0 16px;max-width:400px;font-size:16px}
+.btn{background:var(--teal);border:0;font:600 15px 'Inter',sans-serif;padding:12px 20px;min-height:46px}
+.guides{list-style:none;margin:0;padding:0}
+.guides li{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.guides li:first-child{border-top:0;padding-top:0}
+.guides a{font-weight:500;text-decoration:none}
+.guides span{color:var(--grey);font-size:14px;white-space:nowrap}
+.field{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.field button{background:var(--cream);border:1px solid var(--navy);font:500 14px 'Inter',sans-serif;padding:7px 12px}
+
+@media (max-width:1100px){.c8,.c4,.c6{grid-column:span 12}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.app{grid-template-columns:1fr}.side{display:none}.bar,.main,.hero{padding-left:20px;padding-right:20px}.search{display:none}.pipe{grid-template-columns:1fr 1fr}}
+
+/* Fahrplan im Cockpit */
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px;align-items:end;max-width:none}
+.focus{background:var(--cream);border:1px solid var(--line);padding:24px 28px 26px}
+.focus .k{font:600 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.focus h2{font-family:'Spectral',Georgia,serif;font-weight:500;font-size:25px;line-height:1.25;margin:10px 0 8px}
+.focus p{margin:0 0 18px;font-size:15px}
+.btn2{background:transparent;border:1px solid var(--navy);font:500 15px 'Inter',sans-serif;padding:11px 18px;min-height:46px;margin-left:10px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-top:8px}
+.road::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:2px;background:var(--line2)}
+.road::after{content:"";position:absolute;left:12px;width:calc(25% - 12px);top:11px;height:2px;background:var(--teal)}
+.phase{position:relative;padding-right:28px}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--cream);border:2px solid var(--line2);position:relative;z-index:1}
+.phase.now .dot{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 6px var(--teal-soft)}
+.phase .pn{font:600 11px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin:18px 0 4px}
+.phase h3{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:20px;line-height:1.2;margin:0 0 4px}
+.phase .ps{font-size:14px;color:var(--grey);margin:0 0 14px;min-height:42px}
+.phase.now .ps{color:var(--navy)}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.items li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px}
+.items .iw{flex:1}
+.items a{font-weight:500;text-decoration:none}
+.items a:hover{text-decoration:underline;text-underline-offset:3px}
+.items .v{font-size:13px;color:var(--grey);white-space:nowrap}
+.mini{height:3px;background:var(--line);margin-top:5px}
+.mini span{display:block;height:3px;background:var(--teal)}
+.lk2{font:600 10px 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--grey);border:1px solid var(--line2);padding:1px 5px}
+.phase.later .items a{color:var(--grey)}
+.c4 .ring{margin-top:4px}
+@media (max-width:1100px){.herogrid{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr;row-gap:36px}.road::before,.road::after{display:none}}
+@media (max-width:600px){.road{grid-template-columns:1fr}}
+
+/* Entwurf F */
+.road{grid-template-columns:repeat(5,minmax(0,1fr))}
+.road::after{left:12px;width:calc(20% - 12px)}
+.phase.done .dot{background:var(--navy);border-color:var(--navy);display:flex;align-items:center;justify-content:center}
+.items .v.ok{color:var(--navy);font-weight:500}
+.ch a{white-space:nowrap}
+.job .prep{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--navy);text-underline-offset:3px}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:24px;border-left:4px solid var(--teal);padding:20px 28px}
+.strip .k,.k2{font:600 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+.strip p{margin:0;font-size:16px}.strip strong{font-weight:600}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--navy);white-space:nowrap}
+a.btn2{display:inline-flex;align-items:center;text-decoration:none;color:var(--navy)}
+.btnrow{display:flex;gap:0;flex-wrap:wrap;margin-top:24px}
+.tag.ok2{background:var(--teal-soft);border-color:var(--teal);color:var(--navy)}
+.lead2{font-size:17px;margin:0 0 22px;max-width:680px}
+.h3s{font:600 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 8px}
+.openlist{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.openlist li{padding:11px 0 11px 22px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.openlist li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border:2px solid var(--line2)}
+.src{font-size:13px;color:var(--grey);margin:22px 0 0}
+.bignum{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:52px;line-height:1}
+.bignum span{font:400 15px 'Inter',sans-serif;color:var(--grey);margin-left:6px}
+.small{font-size:15px;margin:0 0 12px}
+.example{font-size:15px;font-weight:500;background:var(--sand);padding:10px 14px;margin:0 0 14px}
+.more{font-weight:500;font-size:15px;text-underline-offset:3px}
+.stepbar{height:4px;background:var(--line);margin-bottom:22px}.stepbar span{display:block;height:4px;background:var(--teal)}
+.q{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:26px;margin:4px 0 20px}
+.opts{display:flex;flex-direction:column;gap:10px;max-width:560px}
+.opt{text-align:left;background:var(--cream);border:1px solid var(--line2);padding:14px 16px;font:400 16px 'Inter',sans-serif}
+.opt.sel,.topic.sel,.coach.sel{border-color:var(--navy);box-shadow:inset 4px 0 0 var(--teal)}
+.meter{position:relative;height:8px;background:var(--line);margin:22px 0 26px;max-width:560px}
+.meter span{display:block;height:8px;background:var(--teal)}
+.meter i{position:absolute;top:-5px;width:2px;height:18px;background:var(--navy)}
+.facts{margin:0;border-top:1px solid var(--line);max-width:680px}
+.facts div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{font-weight:500}.facts dd{margin:0}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.topic{text-align:left;background:var(--cream);border:1px solid var(--line2);padding:14px 16px;font-family:inherit;display:flex;flex-direction:column;gap:4px}
+.topic strong{font-weight:600;font-size:16px}.topic span{font-size:14px;color:var(--grey);font-weight:300}
+.coaches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coach{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--cream);border:1px solid var(--line2);padding:14px;font-family:inherit}
+.coach .av{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--teal-soft);font-weight:600}
+.coach strong{display:block;font-weight:600;font-size:15px}.coach em{display:block;font-style:normal;font-size:13px;color:var(--grey)}
+.coach small{display:block;font-size:13px;margin-top:4px;font-weight:300}
+.embed{border:1px dashed var(--line2);background:var(--sand);padding:44px 20px;text-align:center;font-weight:500}
+.embed small{font-weight:300;color:var(--grey);font-size:14px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;cursor:pointer}
+.consent .box{flex:0 0 20px;height:20px;margin-top:1px}
+.consent.on .box{background:var(--teal);border-color:var(--teal)}
+.gtk{margin:0;padding:0 0 0 18px;font-size:14px}.gtk li{margin-bottom:10px}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:680px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.calc input,.calc select{font:400 16px 'Inter',sans-serif;color:var(--navy);border:1px solid #8A93A3;background:#fff;padding:10px 12px;min-height:44px;border-radius:0;width:100%}
+.calc .inp{display:flex;align-items:center;gap:8px}.calc .inp em{font-style:normal;color:var(--grey)}
+.npres{display:flex;gap:48px;margin:30px 0 18px;flex-wrap:wrap}
+.bignum.sm{font-size:34px}
+.nptab{width:100%;max-width:680px;border-collapse:collapse;font-size:15px}
+.nptab th{font:600 12px 'Inter',sans-serif;letter-spacing:1.3px;text-transform:uppercase;text-align:right;padding:0 0 10px;border-bottom:2px solid var(--teal)}
+.nptab th:first-child{text-align:left}
+.nptab td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.nptab td:first-child{text-align:left}
+.nptab tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
+.nptab tr.gross td{font-weight:500}
+@media (max-width:700px){.calc{grid-template-columns:1fr}}
+.msearch{display:flex;align-items:center;gap:10px;border:1px solid #8A93A3;background:#fff;padding:0 14px;min-height:50px;color:var(--grey)}
+.msearch input{flex:1;border:0;outline:0;font:400 17px 'Inter',sans-serif;color:var(--navy);background:transparent;min-height:46px}
+.msearch:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mcount{font-size:14px;color:var(--grey);margin:14px 0 6px}
+.mlist .mc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.mlist .mc:first-child{border-top:0}
+.mlist .cn{font-weight:600;font-size:16px}.mlist .cn small{display:block;font-weight:300;font-size:13px;color:var(--grey)}
+.mlist ul{list-style:none;margin:0;padding:0}.mlist li{display:flex;justify-content:space-between;gap:12px;padding:2px 0 6px;font-size:15px}
+.mlist li span{color:var(--grey);font-size:14px}.mlist li a{font-weight:500;text-underline-offset:3px;white-space:nowrap}
+.mempty{padding:20px 0;color:var(--grey)}
+@media (max-width:700px){.mlist .mc{grid-template-columns:1fr;gap:4px}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;font-size:14px;z-index:20}
+@media (max-width:1100px){.road{grid-template-columns:1fr 1fr}.topics,.coaches{grid-template-columns:1fr}.strip{flex-direction:column;align-items:flex-start}}
+
+.libl{list-style:none;margin:0;padding:0}
+.libl li{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.libl li:first-child{border-top:0;padding-top:0}
+.libl a{font-weight:600;text-decoration:none}.libl a:hover{text-decoration:underline;text-underline-offset:3px}
+.libl span{color:var(--grey)}
+.glos{margin:18px 0 0}
+.glos .gl{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.glos dt{font-weight:600}.glos dd{margin:0}
+.sheet{border:1px solid var(--line2);background:#fff;padding:30px 34px;max-width:700px}
+.sh-k{font:600 11px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey)}
+.sh-h{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:24px;line-height:1.25;margin:6px 0 16px}
+.sh-who{margin:0 0 16px;border-top:1px solid var(--line)}
+.sh-who div{display:grid;grid-template-columns:140px 1fr;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sh-who dt{color:var(--grey)}.sh-who dd{margin:0;font-weight:500}
+.sh-steps{margin:0;padding-left:20px;font-size:14.5px}.sh-steps li{margin-bottom:9px}
+.sh-src{font-size:12px;color:var(--grey);margin:16px 0 4px}.sh-foot{font-size:12px;margin:0;font-weight:500}
+.flags{margin:0;padding:0;list-style:none}
+.flags li{padding:10px 0 10px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.flags li:first-child{border-top:0}
+.flags li::before{content:"!";position:absolute;left:0;top:10px;width:16px;height:16px;border:1.5px solid var(--navy);border-radius:50%;font:700 11px/14px 'Inter',sans-serif;text-align:center}
+.flags.plain li::before{content:"";border:0;border-radius:0;width:8px;height:8px;top:18px;background:var(--teal)}
+.flags strong{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0 0;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:800px){.libl li,.glos .gl,.two{grid-template-columns:1fr;gap:4px}}
+
+.fbnav{width:100%;background:none;border:0;border-left:3px solid transparent;text-align:left;font:inherit;cursor:pointer}
+.miss{font-size:14px;color:var(--grey);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.linkbtn{background:none;border:0;padding:0;font:500 inherit 'Inter',sans-serif;font-size:inherit;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fb-shade{position:fixed;inset:0;background:rgba(10,31,68,.35);z-index:30}
+.fb-panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:31;padding:26px 28px;overflow:auto;box-shadow:-8px 0 30px rgba(10,31,68,.15)}
+.fb-head{display:flex;justify-content:space-between;align-items:center}
+.fb-head h2{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:24px;margin:0}
+.fb-x{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--navy)}
+.fb-types{border:0;padding:0;margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.fb-types legend{font-size:14px;font-weight:500;margin-bottom:8px;padding:0}
+.fb-types label{cursor:pointer}.fb-types input{position:absolute;opacity:0}
+.fb-types span{display:inline-block;border:1px solid var(--line2);background:#fff;padding:8px 12px;font-size:14px}
+.fb-types input:checked+span{border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--teal)}
+.fb-types input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.fb-l{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+#fb-msg{width:100%;font:400 15px 'Inter',sans-serif;color:var(--navy);border:1px solid #8A93A3;padding:10px 12px;border-radius:0;resize:vertical}
+.fb-err{color:#B42318;font-size:14px;margin:6px 0 0}
+.fb-c{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 0;cursor:pointer}
+.fb-c input{margin-top:3px}
+.fb-page{font-size:13px;color:var(--grey);margin:14px 0 4px}
+.fb-note{font-size:13px;color:var(--grey);margin:0}
+.fb-proto{font-size:12px;margin:22px 0 0;padding-top:12px;border-top:1px dashed var(--line2)}
+.adm-f{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;font-size:14px}
+.adm-f label{display:flex;flex-direction:column;gap:4px;font-weight:500}
+.adm-f select,.adm-t select{font:400 14px 'Inter',sans-serif;border:1px solid #8A93A3;padding:6px 8px;background:#fff;color:var(--navy)}
+.adm-f #af-count{color:var(--grey);margin-left:auto}
+.adm-t{width:100%;border-collapse:collapse;font-size:14px}
+.adm-t th{font:600 11px 'Inter',sans-serif;letter-spacing:1.2px;text-transform:uppercase;text-align:left;padding:0 10px 10px 0;border-bottom:2px solid var(--teal)}
+.adm-t td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.adm-t td.msg{max-width:380px}
+.adm-t a.mail{display:block;font-size:13px;word-break:break-all;color:var(--navy)}
+.adm-t a.reply{display:inline-block;margin-top:6px;font-weight:600;font-size:13px;background:var(--teal);color:var(--navy);text-decoration:none;padding:4px 10px}
+.adm-t .nocontact{color:var(--grey);font-size:13px}
+.adm-t tr.neu td:first-child{box-shadow:inset 3px 0 0 var(--teal);padding-left:8px}
+
+.dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.dlab{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.dlab input{font:400 16px 'Inter',sans-serif;color:var(--navy);border:1px solid #8A93A3;background:#fff;padding:10px 12px;min-height:44px;border-radius:0}
+.dprog{font-size:14px;min-width:220px}.dprog span{font-weight:600}
+.dprog .mini{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.chip{font:400 14px 'Inter',sans-serif;color:var(--navy);background:var(--cream);border:1px solid var(--line2);padding:8px 12px;min-height:40px;cursor:pointer}
+.chip.on{border-color:var(--navy);background:var(--teal-soft)}
+.dgrp{margin-top:8px}
+.dh{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--teal);padding-bottom:8px}
+.dh h3{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:20px;margin:0}
+.ddate{font-size:14px;color:var(--grey)}.dcount{margin-left:auto;font-size:14px;color:var(--grey)}
+.dlist{list-style:none;margin:0 0 26px;padding:0}
+.di{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.di[hidden]{display:none}
+.dbox{width:22px;height:22px;border:2px solid var(--line2);background:var(--cream);margin-top:2px;padding:0;cursor:pointer}
+.di.done .dbox{background:var(--teal);border-color:var(--teal)}
+.di.done .dt{text-decoration:line-through;color:var(--grey)}
+.dt{font-weight:600;font-size:16px}.dd{font-size:15px;margin-top:3px}
+.dl{display:inline-block;margin-top:6px;font-size:14px;font-weight:500;color:var(--navy);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<nav class="side" aria-label="Portal">
+  <div class="brand">Onboard Germany<span>Candidate portal</span></div>
+  <a class="nav on" href="#" data-view="overview" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</a>
+  <div class="grp">Find your route</div>
+  <a class="nav" href="#" data-view="route"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Your visa route</a>
+  <a class="nav" href="#" data-view="checker"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v8H4V4h11"/></svg>Visa Checker</a>
+  <a class="nav" href="#" data-view="points"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Points calculator</a>
+  <div class="grp">Get started</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>CV and cover letter</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>LinkedIn and XING</a>
+  <div class="grp">Job search</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg>Applications<span class="badge">2</span></a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Jobs for internationals<span class="lk">PLUS</span></a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19"/><path d="M12 9h8v12"/></svg>Companies<span class="lk">PLUS</span></a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Job boards</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5 6-5s5.5 1.5 6 5M15 15c3 0 5 1.5 6 4"/></svg>Recruitment agencies</a>
+  <a class="nav" href="#" data-view="netpay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg>Salary and net pay</a>
+  <div class="grp">Preparation</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v8H4V4h11"/></svg>Visa checklist</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>German for the job</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3"/></svg>Interview and guide</a>
+  <div class="grp">Job found</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Employment contract</a>
+  <a class="nav" href="#" data-view="departure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 16l20-7-4 10-5-3-3 4v-5z"/></svg>Before you leave</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h14M13 6l6 6-6 6"/></svg>From offer to first day</a>
+  <div class="grp">Library</div>
+  <a class="nav" href="#" data-view="library"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Guides and lists</a>
+  <div class="grp">Personal support</div>
+  <a class="nav" href="#" data-view="coaching"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M15 4h6v5h-3l-2 2V9h-1z"/></svg>1:1 Job coaching</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Visa support</a>
+  <div class="grp">Your account</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13"/><path d="M2 10h20"/></svg>Plan and billing</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Account settings</a>
+  <div class="grp">Help us improve</div>
+  <button class="nav fbnav" type="button" data-feedback><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg>Send feedback</button>
+</nav>
+
+<div>
+  <header class="bar">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search guides, job boards, agencies</div>
+    <div class="sp"></div>
+    <span class="pill">Free plan</span>
+    <a class="up" href="#">Upgrade</a>
+    <span class="lang"><b>EN</b> · DE</span>
+    <span class="ini" title="Amina Rahman">A</span>
+  </header>
+
+<div class="view" data-v="overview">
+  <section class="hero">
+    <div class="hi">
+      <div>
+        <div class="date">Saturday, 3 October 2026</div>
+        <h1>Good morning, Amina</h1>
+        <p>You are in stage 1: CV and LinkedIn. At the same time, two applications are waiting for your next step.</p>
+      </div>
+    </div>
+  </section>
+  <main class="main">
+    <div class="grid">
+
+      <section class="card c12">
+        <div class="ch"><h2>Your way to a job in Germany</h2><span>Route found · now: Get started</span></div>
+        <div class="road">
+          <div class="phase done">
+            <div class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+            <div class="pn">Stage 0 · Done</div>
+            <h3>Find your route</h3>
+            <p class="ps">Which visa fits you, and do you have the points?</p>
+            <ul class="items">
+              <li><a href="#" data-view="route">Route</a><span class="v ok">Opportunity Card</span></li>
+              <li><a href="#" data-view="points">Points</a><span class="v ok">7 points</span></li>
+            </ul>
+          </div>
+          <div class="phase now">
+            <div class="dot"></div>
+            <div class="pn">Stage 1 · Now</div>
+            <h3>Get started</h3>
+            <p class="ps">Bring your documents into the form German employers expect.</p>
+            <ul class="items">
+              <li><div class="iw"><a href="#">CV in German format</a><div class="mini"><span style="width:20%"></span></div></div><span class="v">2 of 10</span></li>
+              <li><div class="iw"><a href="#">LinkedIn profile</a><div class="mini"><span style="width:16%"></span></div></div><span class="v">3 of 19</span></li>
+              <li><div class="iw"><a href="#">XING profile</a><div class="mini"><span style="width:0"></span></div></div><span class="v">Optional</span></li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="dot"></div>
+            <div class="pn">Stage 2</div>
+            <h3>Job search</h3>
+            <p class="ps">Find companies that hire internationals and track every application.</p>
+            <ul class="items">
+              <li><a href="#">Applications</a><span class="v">4 open</span></li>
+              <li><a href="#">Job boards</a><span class="v">List</span></li>
+              <li><a href="#">Recruitment agencies</a><span class="v">List</span></li>
+              <li><a href="#" data-view="netpay">Salary and net pay</a><span class="v">Calculator</span></li>
+              <li><a href="#">Companies and jobs</a><span class="lk2">Plus</span></li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="dot"></div>
+            <div class="pn">Stage 3</div>
+            <h3>Preparation</h3>
+            <p class="ps">Visa documents, German for the job and the interview.</p>
+            <ul class="items">
+              <li><div class="iw"><a href="#">Visa checklist</a><div class="mini"><span style="width:50%"></span></div></div><span class="v">3 of 6</span></li>
+              <li><a href="#">German for the job</a><span class="v">Phrases</span></li>
+              <li><a href="#">Interview and guide</a><span class="v">Guides</span></li>
+            </ul>
+          </div>
+          <div class="phase later">
+            <div class="dot"></div>
+            <div class="pn">Stage 4</div>
+            <h3>Job found</h3>
+            <p class="ps">From the offer to your first day at work.</p>
+            <ul class="items">
+              <li><a href="#">Employment contract</a><span class="v">Terms</span></li>
+              <li><div class="iw"><a href="#" data-view="departure">Before you leave</a><div class="mini"><span style="width:0"></span></div></div><span class="v">0 of 25</span></li>
+              <li><a href="#">From offer to first day</a><span class="v">Checklist</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card c8">
+        <div class="ch"><h2>Today</h2><span>3 tasks</span></div>
+        <ul class="todo">
+          <li><span class="box" aria-hidden="true"></span>
+            <div><div class="t">Follow up with Beispiel Software AG</div><div class="d">Backend Developer (Java), Munich · applied 22 Sep, no answer yet</div>
+              <div class="act"><a href="#">Write follow-up</a><a href="#">Got an answer</a></div></div>
+            <span class="tag late">Since 1 Oct</span></li>
+          <li><span class="box" aria-hidden="true"></span>
+            <div><div class="t">Follow up with Beispiel Klinikum</div><div class="d">Biomedical Engineer, Cologne · applied 25 Sep</div>
+              <div class="act"><a href="#">Write follow-up</a><a href="#">Got an answer</a></div></div>
+            <span class="tag today">Today</span></li>
+          <li><span class="box" aria-hidden="true"></span>
+            <div><div class="t">Bring your CV into German format</div><div class="d">2 of 10 points done · next: professional email address</div>
+              <div class="act"><a href="#">Open CV checklist</a></div></div>
+            <span class="tag">Stage 1</span></li>
+        </ul>
+      </section>
+
+      <section class="card c4">
+        <div class="ch"><h2>Visa route</h2><a href="#" data-view="route">Opportunity Card</a></div>
+        <a class="ring" href="#"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#E2E6EC" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#49E2E2" stroke-width="7" stroke-dasharray="81.7 163.4" transform="rotate(-90 32 32)"/></svg><div><div class="n">3/6</div><div class="l">Documents ready</div></div></a>
+        <p class="hint">Open: language certificate, health insurance, evidence for your points. Want to check another route? <a href="#" data-view="checker">Run the Visa Checker</a>.</p>
+      </section>
+
+      <section class="card c12">
+        <div class="ch"><h2>Applications</h2><a href="#">Open tracker</a></div>
+        <div class="pipe">
+          <div class="col"><h3>Planned <b>1</b></h3><div class="job"><strong>Beispiel Maschinenbau KG</strong><span>Project Engineer · Stuttgart</span></div></div>
+          <div class="col"><h3>Applied <b>2</b></h3><div class="job due"><strong>Beispiel Software AG</strong><span>Follow up overdue</span></div><div class="job due"><strong>Beispiel Klinikum</strong><span>Follow up today</span></div></div>
+          <div class="col"><h3>Interview <b>1</b></h3><div class="job"><strong>Beispiel Logistik GmbH</strong><span>7 Oct · Hamburg</span><a class="prep" href="#" data-view="reviews">Prepare: reviews and interview questions</a></div></div>
+          <div class="col"><h3>Offer <b>0</b></h3><div class="empty">No offer yet</div></div>
+          <div class="col"><h3>Closed <b>0</b></h3><div class="empty">Nothing here</div></div>
+        </div>
+        <p class="limit">4 of 10 applications used on the Free plan.</p>
+      </section>
+
+      <section class="card c12 strip">
+        <div><div class="k">Personal support</div>
+        <p><strong>Your interview at Beispiel Logistik GmbH is on 7 Oct.</strong> Practise it in a video call with one of our coaches.</p></div>
+        <a class="btn" href="#" data-view="coaching">Book job coaching</a>
+      </section>
+
+      <section class="card c6 locked">
+        <div class="ch"><h2>New jobs for internationals</h2><span>Plus</span></div>
+        <div class="rows" aria-hidden="true">
+          <div><span>Mechanical Engineer · Munich</span><span>English OK</span></div>
+          <div><span>Data Engineer · Berlin</span><span>Relocation</span></div>
+          <div><span>Registered Nurse · Hamburg</span><span>Visa support</span></div>
+          <div><span>Project Engineer · Stuttgart</span><span>English OK</span></div>
+        </div>
+        <div class="over">
+          <p>Current jobs and companies that hire internationals, filtered by your field. Included in Plus.</p>
+          <button class="btn">See plans</button>
+        </div>
+      </section>
+
+      <section class="card c6">
+        <div class="ch"><h2>Read next</h2></div>
+        <ul class="guides">
+          <li><a href="#">The German CV: what employers expect</a><span>Guide</span></li>
+          <li><a href="#">Preparing for a job interview in Germany</a><span>Guide</span></li>
+          <li><a href="#" data-view="reviews">Employer reviews: kununu and Glassdoor</a><span>Library</span></li>
+          <li><a href="#">Employment contract: typical terms explained</a><span>Guide</span></li>
+        </ul>
+        <p class="hint" style="margin-top:22px">Which field do you work in? We use it to filter jobs and companies for you.</p>
+        <div class="field"><button>IT</button><button>Engineering</button><button>Nursing and care</button><button>Healthcare, other</button><button>Logistics</button></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+<div class="view" data-v="route" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Find your route</div>
+      <h1>Your visa route</h1>
+      <p>The route you saved from the Visa Checker. Everything in the portal, from your visa checklist to the tip on your CV, follows from it.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8 accent">
+        <div class="ch"><h2>Opportunity Card, points route</h2><span class="tag ok2">Fits your answers</span></div>
+        <p class="lead2">You are abroad, you do not have a job offer yet, and your degree is not recognised in Germany. For this situation the Opportunity Card on the points route fits. With 7 points you are above the minimum of six.</p>
+        <h3 class="h3s">What is still open</h3>
+        <ul class="openlist">
+          <li>Language certificate</li>
+          <li>Health insurance</li>
+          <li>Evidence for the points you claim</li>
+        </ul>
+        <div class="btnrow"><a class="btn" href="#">Open visa checklist</a><a class="btn2" href="#" data-view="checker">Run the Visa Checker again</a><a class="btn2" href="#" data-view="departure">Visa granted? Before you leave</a></div>
+        <p class="src">Saved on 28 Sep 2026 · General information, not legal advice. The competent authority decides. · Basis: § 20a, § 20b AufenthG</p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Your points</h2><a href="#" data-view="points">Details</a></div>
+        <div class="bignum">7 <span>of at least 6</span></div>
+        <p class="hint">A buffer above six helps, because the authority assesses your evidence and may count fewer points.</p>
+        <div class="ch" style="margin-top:28px"><h2>Also possible</h2></div>
+        <ul class="guides">
+          <li><a href="#">Visa for recognition of your qualification</a><span>Route</span></li>
+        </ul>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>On your CV</h2></div>
+        <p class="small">Put your visa status in the CV header so employers know early when you can start. For you, for example:</p>
+        <p class="example">Applying for an Opportunity Card (Chancenkarte)</p>
+        <a class="more" href="#">CV checklist</a>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>German missions abroad</h2></div>
+        <p class="small">You apply for your visa at the German embassy or consulate responsible for your place of residence. Find yours and its booking page.</p>
+        <a class="more" href="#" data-view="missions">Find your mission</a>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Want a second look?</h2></div>
+        <p class="small">Our visa support looks at your documents for completeness and form before you apply.</p>
+        <a class="more" href="#">Visa support</a>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="checker" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Find your route</div>
+      <h1>Visa Checker</h1>
+      <p>A few questions about your plans and your situation. At the end you see the routes that fit your answers. In the portal, your result is saved as your visa route.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8 accent">
+        <div class="stepbar"><span style="width:10%"></span></div>
+        <div class="k2">Question 1</div>
+        <h2 class="q">Who are you using the check for?</h2>
+        <div class="opts">
+          <button class="opt sel">For myself</button>
+          <button class="opt">I want to join my family in Germany</button>
+          <button class="opt">I am an employer</button>
+        </div>
+        <div class="btnrow"><button class="btn" data-toast="In the portal the next question appears here.">Next</button></div>
+        <p class="src">The same check as on our website. General information, not legal advice. The competent authority decides.</p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Your last result</h2></div>
+        <p class="small"><strong>Opportunity Card, points route</strong><br>Saved on 28 Sep 2026</p>
+        <p class="hint">If you run the check again, you decide whether the new result replaces your visa route.</p>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="points" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Find your route</div>
+      <h1>Points calculator</h1>
+      <p>For the Opportunity Card on the points route you need at least six points. Your result from 28 Sep 2026 is saved here. Change one answer and the calculator counts again.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8 accent">
+        <div class="ch"><h2>Your result</h2><span class="tag ok2">Minimum reached</span></div>
+        <div class="bignum">7 <span>points · at least 6 required</span></div>
+        <div class="meter"><span style="width:70%"></span><i style="left:60%"></i></div>
+        <dl class="facts">
+          <div><dt>Language requirement</dt><dd>Met according to your answers (German A1 or English B2)</dd></div>
+          <div><dt>Financial means</dt><dd>Not part of the points. Still needed for every Opportunity Card</dd></div>
+        </dl>
+        <div class="btnrow"><button class="btn" data-toast="In the portal the calculator opens with your saved answers.">Change an answer</button><a class="btn2" href="#" data-view="route">Back to your visa route</a></div>
+        <p class="src">General information based on your answers. The competent authority assesses your evidence. · Basis: § 20a Abs. 3, § 20b AufenthG with the annex to the Act</p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <p class="small">Language is the factor you can most easily change yourself. Age and occupational group are fixed.</p>
+        <p class="small">If the points table changes, we let you know in the portal.</p>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="coaching" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Personal support</div>
+      <h1>1:1 Job coaching</h1>
+      <p>A video call with a coach who knows the German job market. You choose the topic, the coach and the time.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8 accent">
+        <div class="ch"><h2>1. Choose a topic</h2></div>
+        <div class="topics">
+          <button class="topic sel"><strong>CV and cover letter</strong><span>Your documents against what German employers expect</span></button>
+          <button class="topic"><strong>LinkedIn profile</strong><span>Headline, About section and how recruiters find you</span></button>
+          <button class="topic"><strong>Job search strategy</strong><span>Where to look, which companies fit and how to follow up</span></button>
+          <button class="topic"><strong>Interview practice</strong><span>A practice interview with feedback, in English or German</span></button>
+        </div>
+
+        <div class="ch" style="margin-top:36px"><h2>2. Choose your coach</h2></div>
+        <div class="coaches">
+          <button class="coach sel"><span class="av">PK</span><span><strong>Patrick Keller</strong><em>Founder, Onboard Germany</em><small>German, English · CV, job search strategy</small></span></button>
+          <button class="coach"><span class="av">C2</span><span><strong>Coach name</strong><em>Example</em><small>Languages · focus topics</small></span></button>
+          <button class="coach"><span class="av">C3</span><span><strong>Coach name</strong><em>Example</em><small>Languages · focus topics</small></span></button>
+        </div>
+
+        <div class="ch" style="margin-top:36px"><h2>3. Pick a time and pay</h2></div>
+        <div class="embed">Booking calendar of the chosen coach<br><small>Embedded booking tool, payment via Stripe. Times are shown in your time zone.</small></div>
+      </section>
+
+      <section class="card c4">
+        <div class="ch"><h2>Your sessions</h2></div>
+        <p class="small">No session booked yet.</p>
+        <div class="ch" style="margin-top:28px"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>The call takes place by video. You get the link with your booking confirmation.</li>
+          <li>Send your CV as PDF with your booking, so your coach can prepare.</li>
+          <li>Your coach does not pass your profile to employers. You apply yourself.</li>
+          <li>Questions about your visa are covered by <a href="#">Visa support</a>, not by job coaching.</li>
+          <li>With a Plus pass, part of the price is credited.</li>
+        </ul>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="netpay" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Job search</div>
+      <h1>Salary and net pay</h1>
+      <p>German job offers name the gross salary per year. This calculator gives you an estimate of what is left each month after tax and social security.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8 accent">
+        <div class="ch"><h2>Your estimate</h2><span class="tag ok2">Estimate</span></div>
+        <div class="calc">
+          <label>Gross salary per year<span class="inp"><input id="np-gross" type="number" min="0" step="500" value="52000"><em>EUR</em></span></label>
+          <label>Tax class<select id="np-class"><option value="1">I · single</option><option value="3">III · married, partner earns less</option><option value="4">IV · married, similar incomes</option><option value="5">V · married, partner in class III</option></select></label>
+          <label>Church tax<select id="np-church"><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label>Children<select id="np-kids"><option value="0">No</option><option value="1">Yes</option></select></label>
+        </div>
+        <div class="npres">
+          <div><div class="k2">Net per month</div><div class="bignum" id="np-month">-</div></div>
+          <div><div class="k2">Net per year</div><div class="bignum sm" id="np-year">-</div></div>
+        </div>
+        <table class="nptab"><thead><tr><th></th><th>Per year</th><th>Per month</th></tr></thead><tbody id="np-rows"></tbody></table>
+        <p class="src">Estimate with statutory health insurance and the average additional contribution. Your payslip can differ, for example because of your health insurer's own additional contribution or allowances. General information, not tax advice. We do not say which tax class suits you. · Prototype: calculated with 2025 values</p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>State salary expectations as gross per year. That is how German employers compare offers.</li>
+          <li>Tax classes III, IV and V only apply to married couples. Single people are in class I.</li>
+        </ul>
+        <div class="ch" style="margin-top:28px"><h2>Read next</h2></div>
+        <ul class="guides">
+          <li><a href="#">Salary guide: what to ask for</a><span>Guide</span></li>
+        </ul>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="missions" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Find your route</div>
+      <h1>German missions abroad</h1>
+      <p>You apply for your visa at the German embassy or consulate responsible for your place of residence. Search by country or city.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <label class="msearch"><span class="sr">Search country or city</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="m-q" type="search" placeholder="Country or city, e.g. Brazil or Recife" autocomplete="off">
+        </label>
+        <p class="mcount" id="m-count"></p>
+        <div id="m-list" class="mlist"></div>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>The mission responsible for you depends on where you live, not on your nationality.</li>
+          <li>In countries with several missions, each one covers its own region. The mission website shows which.</li>
+          <li>Visa appointments are booked through the mission website.</li>
+        </ul>
+        <p class="src">Source: Federal Foreign Office (Auswärtiges Amt). The links lead to the mission websites.</p>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="departure" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Job found</div>
+      <h1>Before you leave</h1>
+      <p>Everything to settle at home before you move to Germany, from your flat to your phone number. Enter your departure date and the list shows what is due when.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <div class="dtop">
+          <label class="dlab">Departure date<input type="date" id="dep-date" value="2027-03-01"></label>
+          <div class="dprog"><span id="dep-done">0</span> of <span id="dep-all">0</span> done
+            <div class="mini"><span id="dep-bar" style="width:0"></span></div></div>
+        </div>
+        <div class="k2">What applies to you</div>
+        <div class="chips"><button class="chip on" data-c="rent" aria-pressed="true">I rent my home</button><button class="chip on" data-c="job" aria-pressed="true">I am employed now</button><button class="chip on" data-c="kids" aria-pressed="true">Moving with children</button><button class="chip on" data-c="pet" aria-pressed="true">Moving with a pet</button><button class="chip on" data-c="car" aria-pressed="true">I have a car</button></div>
+        <section class="dgrp" data-days="90"><div class="dh"><h3>3 months before</h3><span class="ddate"></span><span class="dcount"></span></div><ul class="dlist"><li class="di" data-id="dep_passport"><button class="dbox" aria-pressed="false" aria-label="Done: Check your passport"></button><div><div class="dt">Check your passport</div><div class="dd">It should be valid well beyond your planned stay. Renewing it from Germany can take months.</div></div></li><li class="di" data-id="dep_rent_notice" data-cond="rent"><button class="dbox" aria-pressed="false" aria-label="Done: Give notice on your flat"></button><div><div class="dt">Give notice on your flat</div><div class="dd">Check the notice period in your rental contract and send the notice in writing. Ask when the handover will be.</div></div></li><li class="di" data-id="dep_job_notice" data-cond="job"><button class="dbox" aria-pressed="false" aria-label="Done: Hand in your notice at work"></button><div><div class="dt">Hand in your notice at work</div><div class="dd">Check your notice period. Ask for a written employment reference, German employers and recognition offices often ask for one.</div></div></li><li class="di" data-id="dep_documents"><button class="dbox" aria-pressed="false" aria-label="Done: Collect your documents"></button><div><div class="dt">Collect your documents</div><div class="dd">Degree certificates, transcripts, employment references, birth and marriage certificates. Check which ones need an apostille or legalisation and a certified translation.</div><a class="dl" href="#" data-toast="Links to Documents and translations on onboard-germany.de.">Documents and translations</a></div></li><li class="di" data-id="dep_health"><button class="dbox" aria-pressed="false" aria-label="Done: See your doctor and dentist"></button><div><div class="dt">See your doctor and dentist</div><div class="dd">Have check-ups done at home. Bring your vaccination records and a doctor's letter in English for any regular medication.</div></div></li><li class="di" data-id="dep_kids_school" data-cond="kids"><button class="dbox" aria-pressed="false" aria-label="Done: Request school and childcare records"></button><div><div class="dt">Request school and childcare records</div><div class="dd">Report cards, school certificates and vaccination records for each child. Schools and childcare centres in Germany may ask for them.</div></div></li><li class="di" data-id="dep_pet" data-cond="pet"><button class="dbox" aria-pressed="false" aria-label="Done: Check the entry rules for your pet"></button><div><div class="dt">Check the entry rules for your pet</div><div class="dd">Microchip, vaccinations and health certificates can take several months. Start early.</div></div></li><li class="di" data-id="dep_car" data-cond="car"><button class="dbox" aria-pressed="false" aria-label="Done: Decide about your car and driving licence"></button><div><div class="dt">Decide about your car and driving licence</div><div class="dd">Sell, store or ship your car. Bring your driving licence and check whether you need to convert it in Germany.</div></div></li><li class="di" data-id="dep_housing_de"><button class="dbox" aria-pressed="false" aria-label="Done: Arrange your first home in Germany"></button><div><div class="dt">Arrange your first home in Germany</div><div class="dd">A furnished flat for the first months makes the start easier. Ask the landlord for the landlord confirmation (Wohnungsgeberbestätigung), you need it to register.</div><a class="dl" href="#" data-toast="Links to Registering your address on onboard-germany.de.">Registering your address</a></div></li></ul></section><section class="dgrp" data-days="30"><div class="dh"><h3>1 month before</h3><span class="ddate"></span><span class="dcount"></span></div><ul class="dlist"><li class="di" data-id="dep_contracts"><button class="dbox" aria-pressed="false" aria-label="Done: Cancel your contracts"></button><div><div class="dt">Cancel your contracts</div><div class="dd">Internet, electricity, gas, water, TV and streaming, gym and memberships. Check notice periods and ask for written confirmation.</div></div></li><li class="di" data-id="dep_phone"><button class="dbox" aria-pressed="false" aria-label="Done: Keep your phone number, or move it"></button><div><div class="dt">Keep your phone number, or move it</div><div class="dd">Your bank and other services may send login codes by text message. Keep your number active until you have changed this everywhere.</div></div></li><li class="di" data-id="dep_insurance_home"><button class="dbox" aria-pressed="false" aria-label="Done: Review your insurance policies"></button><div><div class="dt">Review your insurance policies</div><div class="dd">Find out which policies end when you move abroad and which you should cancel or keep.</div></div></li><li class="di" data-id="dep_health_de"><button class="dbox" aria-pressed="false" aria-label="Done: Arrange health insurance from day one"></button><div><div class="dt">Arrange health insurance from day one</div><div class="dd">You need cover from the day you arrive in Germany until your statutory or private health insurance starts.</div><a class="dl" href="#" data-toast="Links to the health insurance guide on onboard-germany.de.">Health insurance guide</a></div></li><li class="di" data-id="dep_bank"><button class="dbox" aria-pressed="false" aria-label="Done: Talk to your bank"></button><div><div class="dt">Talk to your bank</div><div class="dd">Keep one account for final payments and your deposit. Check that cards and online banking work from abroad and what transfers cost.</div></div></li><li class="di" data-id="dep_tax_home"><button class="dbox" aria-pressed="false" aria-label="Done: Clarify taxes and pension at home"></button><div><div class="dt">Clarify taxes and pension at home</div><div class="dd">Ask the tax office in your country whether you have to deregister as a resident or file a final return. Request a record of your pension contributions.</div></div></li><li class="di" data-id="dep_mail"><button class="dbox" aria-pressed="false" aria-label="Done: Arrange your post"></button><div><div class="dt">Arrange your post</div><div class="dd">Set up mail forwarding and change your address with banks, insurers and authorities. A trusted person with a power of attorney can help with matters at home.</div></div></li><li class="di" data-id="dep_belongings"><button class="dbox" aria-pressed="false" aria-label="Done: Sell, store or ship your belongings"></button><div><div class="dt">Sell, store or ship your belongings</div><div class="dd">Get quotes from moving companies early. Make a list of what you ship, you will need it for customs.</div></div></li></ul></section><section class="dgrp" data-days="14"><div class="dh"><h3>2 weeks before</h3><span class="ddate"></span><span class="dcount"></span></div><ul class="dlist"><li class="di" data-id="dep_handover" data-cond="rent"><button class="dbox" aria-pressed="false" aria-label="Done: Hand over your flat"></button><div><div class="dt">Hand over your flat</div><div class="dd">Clean, repair, take photos of every room and the meter readings, and sign a handover protocol. Tell the landlord which account to pay your deposit back to.</div></div></li><li class="di" data-id="dep_meters"><button class="dbox" aria-pressed="false" aria-label="Done: Final meter readings and bills"></button><div><div class="dt">Final meter readings and bills</div><div class="dd">Send the readings to your providers and check the final bills.</div></div></li><li class="di" data-id="dep_deregister"><button class="dbox" aria-pressed="false" aria-label="Done: Deregister at home, if required"></button><div><div class="dt">Deregister at home, if required</div><div class="dd">In many countries you deregister your address when you move abroad. Ask your local authority.</div></div></li><li class="di" data-id="dep_copies"><button class="dbox" aria-pressed="false" aria-label="Done: Make copies of everything"></button><div><div class="dt">Make copies of everything</div><div class="dd">Scan all documents and store them online. Keep a second set of paper copies separate from the originals.</div></div></li><li class="di" data-id="dep_money"><button class="dbox" aria-pressed="false" aria-label="Done: Prepare money for the first weeks"></button><div><div class="dt">Prepare money for the first weeks</div><div class="dd">Some euros in cash and a card that works in Germany. Opening a German bank account can take a few weeks.</div></div></li></ul></section><section class="dgrp" data-days="0"><div class="dh"><h3>Travel day</h3><span class="ddate"></span><span class="dcount"></span></div><ul class="dlist"><li class="di" data-id="dep_folder"><button class="dbox" aria-pressed="false" aria-label="Done: Pack your document folder in your hand luggage"></button><div><div class="dt">Pack your document folder in your hand luggage</div><div class="dd">Passport with visa, employment contract or job offer, degree originals and translations, insurance confirmation, address of your first home.</div></div></li><li class="di" data-id="dep_meds"><button class="dbox" aria-pressed="false" aria-label="Done: Medication in your hand luggage"></button><div><div class="dt">Medication in your hand luggage</div><div class="dd">Enough for the first weeks, with the doctor's letter.</div></div></li><li class="di" data-id="dep_arrival"><button class="dbox" aria-pressed="false" aria-label="Done: Plan your arrival"></button><div><div class="dt">Plan your arrival</div><div class="dd">Address and route to your first home, a phone that works in Germany, and the contact of your landlord or employer.</div></div></li></ul></section>
+        <p class="src">General information. Notice periods, deregistration and tax rules depend on your country and your contracts.</p>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>Opportunity Card holders: use this list once your visa is granted, even without a job yet.</li>
+          <li>Your landlord in Germany must confirm your move-in within two weeks. With this confirmation you register your address, also within two weeks of moving in.</li>
+          <li>Keep one bank account and your phone number at home until everything is settled.</li>
+        </ul>
+        <p class="src">Basis for registration: § 17 (1), § 19 (1) Federal Registration Act (BMG).</p>
+        <a class="more" href="#" data-toast="Opens the checklist From offer to first day.">Next: From offer to first day</a>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="library" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Library</div>
+      <h1>Library</h1>
+      <p>Background knowledge for your job search and your move. Use it whenever you need it.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <ul class="libl">
+          <li><a href="#" data-view="glossary">Job ad glossary</a><span>German terms in job ads, explained in English</span></li>
+          <li><a href="#" data-view="employersheet">Information sheet for employers</a><span>A one-page overview you can send with your application</span></li>
+          <li><a href="#" data-view="reviews">Employer reviews: kununu and Glassdoor</a><span>What they show and how to use them in your job search</span></li>
+          <li><a href="#" data-view="redflags">Warning signs: fake jobs and agencies</a><span>How to recognise offers you should not trust</span></li>
+          <li><a href="#" data-view="regulated">Regulated professions</a><span>When you need recognition before you may work</span></li>
+          <li><a href="#" data-view="missions">German missions abroad</a><span>Embassies and consulates by country</span></li>
+        </ul>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="glossary" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Library</div>
+      <h1>Job ad glossary</h1>
+      <p>German job ads use terms that are not always clear. Here they are in English. Search for a term or browse the list.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <label class="msearch"><span class="sr">Search term</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="g-q" type="search" placeholder="Search, e.g. Probezeit or salary" autocomplete="off">
+        </label>
+        <dl class="glos" id="g-list"><div class="gl"><dt>m/w/d</dt><dd>Male, female, diverse. Job ads in Germany address all genders. It says nothing about the job itself.</dd></div><div class="gl"><dt>Vollzeit / Teilzeit</dt><dd>Full-time / part-time. Full-time usually means 35 to 40 hours a week.</dd></div><div class="gl"><dt>unbefristet / befristet</dt><dd>Permanent / fixed-term contract. A fixed-term contract ends on a set date.</dd></div><div class="gl"><dt>Probezeit</dt><dd>Trial period at the start of a job, often six months. During this time a shorter notice period applies.</dd></div><div class="gl"><dt>Bruttojahresgehalt</dt><dd>Gross annual salary, before tax and social security. In Germany salaries are discussed as gross per year.</dd></div><div class="gl"><dt>Gehaltsvorstellung</dt><dd>Your salary expectation. Give it as gross per year, for example 52,000 EUR.</dd></div><div class="gl"><dt>13. Monatsgehalt / Weihnachtsgeld</dt><dd>A thirteenth monthly salary or Christmas bonus. Not standard, it depends on the contract or collective agreement.</dd></div><div class="gl"><dt>Tarifvertrag / tarifgebunden</dt><dd>Collective agreement. If an employer is bound by one, pay groups, working hours and holidays follow it.</dd></div><div class="gl"><dt>Vermögenswirksame Leistungen (VL)</dt><dd>A monthly contribution from the employer towards a savings plan.</dd></div><div class="gl"><dt>Betriebliche Altersvorsorge (bAV)</dt><dd>Company pension scheme, often with a contribution from the employer.</dd></div><div class="gl"><dt>Urlaubstage</dt><dd>Paid holidays per year. Many contracts offer 25 to 30 days.</dd></div><div class="gl"><dt>Mobiles Arbeiten / Homeoffice</dt><dd>Remote work. The ad often says how many days per week are possible.</dd></div><div class="gl"><dt>Quereinsteiger willkommen</dt><dd>Career changers welcome. The employer also considers applicants from related fields.</dd></div><div class="gl"><dt>wünschenswert / von Vorteil</dt><dd>Desirable / an advantage. Not a must. Apply even if you do not meet this point.</dd></div><div class="gl"><dt>Grundkenntnisse / gute Kenntnisse</dt><dd>Basic knowledge / good knowledge. In German skills this usually means about A2 / B1 to B2.</dd></div><div class="gl"><dt>fließend / verhandlungssicher</dt><dd>Fluent / business fluent. In German skills this usually means about B2 to C1 / C1 and above.</dd></div><div class="gl"><dt>frühestmöglicher Eintrittstermin</dt><dd>Earliest possible start date. If you still need a visa, give a realistic date.</dd></div><div class="gl"><dt>Kündigungsfrist</dt><dd>Notice period, the time between giving notice and the last working day.</dd></div><div class="gl"><dt>Arbeitszeugnis</dt><dd>Written reference from an employer. In Germany it uses fixed, coded wording.</dd></div><div class="gl"><dt>Anschreiben / Lebenslauf</dt><dd>Cover letter / CV. A tabular CV (tabellarischer Lebenslauf) is the standard.</dd></div></dl>
+        <p class="mempty" id="g-empty" hidden>No term found.</p>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>Requirements in German job ads are often a wish list. If you meet most of them, apply.</li>
+          <li>Language levels in ads are not standardised. The ranges shown here are the usual reading.</li>
+        </ul>
+        <a class="more" href="#" data-view="netpay">Salary and net pay calculator</a>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="employersheet" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Library</div>
+      <h1>Information sheet for employers</h1>
+      <p>Many employers have never hired someone from outside the EU and overestimate the effort. Send this one-page overview with your application. Your name and visa route are filled in from your profile.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <div class="sheet">
+          <div class="sh-k">For employers</div>
+          <h2 class="sh-h">Hiring Amina Rahman from outside the EU: what it involves for you</h2>
+          <dl class="sh-who">
+            <div><dt>Applicant</dt><dd>Amina Rahman</dd></div>
+            <div><dt>Visa route</dt><dd>Opportunity Card (applying)</dd></div>
+            <div><dt>Earliest start</dt><dd>to be agreed</dd></div>
+          </dl>
+          <ol class="sh-steps">
+            <li><strong>Job offer or contract.</strong> You make a job offer or sign an employment contract. The applicant then applies for the visa at the German mission abroad.</li>
+            <li><strong>Qualification.</strong> The foreign qualification is assessed, for example a degree by its comparability or vocational training by its equivalence. Regulated professions such as nursing also need a licence to practise.</li>
+            <li><strong>Federal Employment Agency.</strong> Where its approval is required, it may ask you for details of the position, such as salary and working hours.</li>
+            <li><strong>Faster, if you wish.</strong> With the accelerated procedure for skilled workers you apply at your local foreigners authority on behalf of the applicant. The fee is 411 EUR. After the authority's pre-approval, the German mission offers a visa appointment within three weeks.</li>
+            <li><strong>After the start.</strong> If the employment ends early, you inform the foreigners authority within four weeks.</li>
+          </ol>
+          <p class="sh-src">General information, not legal advice. Basis: § 4a (5), § 39 and § 81a German Residence Act, § 31a and § 47 (1) No. 15 Residence Ordinance.</p>
+          <p class="sh-foot">Prepared with Onboard Germany · onboard-germany.de</p>
+        </div>
+        <div class="btnrow"><button class="btn" data-toast="In the portal a PDF with your details is created here.">Download as PDF</button></div>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>How to use it</h2></div>
+        <ul class="gtk">
+          <li>Add it as a second PDF to your application, or attach it to your follow-up email.</li>
+          <li>Check your visa route first. The sheet takes it from <a href="#" data-view="route">Your visa route</a>.</li>
+          <li>The sheet is general information. It does not replace advice for the employer.</li>
+        </ul>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="redflags" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Library</div>
+      <h1>Warning signs: fake jobs and agencies</h1>
+      <p>Most employers and agencies are genuine. Some offers, however, are made to take your money or your data. These signs help you recognise them.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <h3 class="h3s">Be careful if</h3>
+        <ul class="flags">
+          <li><strong>You are asked to pay before you have a job.</strong> For example for a job guarantee, a visa guarantee, training or equipment.</li>
+          <li><strong>Someone promises a job or a visa for sure.</strong> Only the competent authority decides on a visa.</li>
+          <li><strong>You get an offer without a real interview.</strong> Serious employers want to talk to you first.</li>
+          <li><strong>Contact runs only through messenger apps or private email addresses.</strong> No company address, no website, no imprint.</li>
+          <li><strong>The salary is far above the usual level</strong> for the role and your experience.</li>
+          <li><strong>You are pressured to decide quickly</strong> or to keep the offer secret.</li>
+          <li><strong>The contract differs from what was promised</strong>, or you get it in a language you do not understand.</li>
+          <li><strong>You are asked for your passport, bank details or copies of documents</strong> before there is a contract.</li>
+        </ul>
+        <h3 class="h3s" style="margin-top:28px">How to check</h3>
+        <ul class="flags plain">
+          <li>Look for the company's website and its imprint (Impressum) with address and register number.</li>
+          <li>Search the company name together with words like "scam" or "fraud".</li>
+          <li>Ask for the job offer and the contract in writing before you pay or travel.</li>
+        </ul>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Related</h2></div>
+        <ul class="guides">
+          <li><a href="#">Recruitment agencies</a><span>List</span></li>
+          <li><a href="#" data-view="glossary">Job ad glossary</a><span>Library</span></li>
+        </ul>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="regulated" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Library</div>
+      <h1>Regulated professions</h1>
+      <p>In some professions you may only work in Germany once your qualification has been recognised. These are called regulated professions.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <h3 class="h3s">What it means</h3>
+        <p class="small">A profession is regulated if the law ties starting or practising it to a specific qualification. This also covers protected job titles that only people with that qualification may use.</p>
+        <div class="two">
+          <div><div class="k2">Not regulated</div><p class="small"><strong>You may work without recognition.</strong> For a visa as a skilled worker with vocational training, the equivalence of your qualification is still assessed. Examples: many trades and jobs in industry, retail and hospitality.</p></div>
+          <div><div class="k2">Regulated</div><p class="small"><strong>You need recognition to work at all.</strong> This applies regardless of your residence permit, also if you already live in Germany. Examples: nursing, medicine, physiotherapy and other health professions.</p></div>
+        </div>
+        <h3 class="h3s" style="margin-top:26px">Who decides</h3>
+        <p class="small">Not the foreigners authority and not your employer. For many non-regulated professions a chamber decides, for example the Chamber of Industry and Commerce or the Chamber of Crafts. For regulated professions it is the authority responsible for the licence to practise. Which one depends on your profession and the federal state.</p>
+        <div class="btnrow"><a class="btn" href="#">Recognition of your qualification</a><a class="btn2" href="#">Official recognition finder</a></div>
+        <p class="src">General information. Basis: § 3 (5) and § 8 Professional Qualifications Assessment Act (BQFG).</p>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>Good to know</h2></div>
+        <ul class="gtk">
+          <li>Partial recognition can count for points on the Opportunity Card.</li>
+          <li>Documents for recognition usually have to be translated into German.</li>
+        </ul>
+        <a class="more" href="#">Translation request</a>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="reviews" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Library</div>
+      <h1>Employer reviews: kununu and Glassdoor</h1>
+      <p>On these two platforms employees rate their employers. Before you apply or go to an interview, they help you get a picture of a company from the inside.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c8">
+        <div class="two" style="border-top:0;padding-top:0;margin-top:0">
+          <div><div class="k2">kununu</div>
+            <p class="small"><strong>The largest employer review platform in Germany, Austria and Switzerland.</strong> Current and former employees rate companies anonymously, for example on working atmosphere, management, career opportunities and salary. Most reviews are in German. Your browser can translate them.</p></div>
+          <div><div class="k2">Glassdoor</div>
+            <p class="small"><strong>An international platform, often with reviews in English.</strong> Besides ratings it shows salaries, benefits and questions candidates were asked in interviews. To read everything, you may need to create an account or share a review yourself.</p></div>
+        </div>
+        <h3 class="h3s" style="margin-top:26px">What you find there</h3>
+        <ul class="flags plain">
+          <li><strong>Ratings and reviews</strong> of working atmosphere, management, work-life balance and career opportunities</li>
+          <li><strong>Salary information</strong> from employees, by role</li>
+          <li><strong>Interview experiences</strong>, mostly on Glassdoor: how the process went and which questions were asked</li>
+          <li><strong>The company's own profile.</strong> Texts and pictures there are written by the employer, not by employees.</li>
+        </ul>
+        <h3 class="h3s" style="margin-top:26px">How to use them in your job search</h3>
+        <ul class="flags plain">
+          <li><strong>Read several recent reviews</strong>, not just the overall score. A pattern that comes up again and again says more than one angry comment.</li>
+          <li><strong>Look for points that matter to you as an international,</strong> such as language at work, onboarding, openness to people from abroad, and support with the move.</li>
+          <li><strong>Use salary data as a rough guide</strong> for your salary expectation, together with the <a href="#" data-view="netpay">net pay calculator</a>.</li>
+          <li><strong>Prepare for interviews</strong> with the questions others were asked.</li>
+          <li><strong>Check how the employer replies</strong> to criticism. Factual answers are a good sign.</li>
+        </ul>
+        <h3 class="h3s" style="margin-top:26px">Keep in mind</h3>
+        <p class="small">Reviews are anonymous and personal. Unhappy former employees often write more than satisfied ones. Small companies have few reviews or none at all, which says nothing about them. Use the platforms as one source among several, alongside the job ad, the company website and your own conversations.</p>
+        <p class="miss">Missing something or found a mistake? <button type="button" class="linkbtn" data-feedback data-type="missing">Tell us</button></p>
+      </section>
+      <section class="card c4">
+        <div class="ch"><h2>In the company list</h2></div>
+        <p class="small">For each company in our list you find direct links to its kununu and Glassdoor profile, where one exists.</p>
+        <a class="more" href="#">Companies</a>
+        <div class="ch" style="margin-top:28px"><h2>Related</h2></div>
+        <ul class="guides">
+          <li><a href="#" data-view="glossary">Job ad glossary</a><span>Library</span></li>
+          <li><a href="#" data-view="redflags">Warning signs</a><span>Library</span></li>
+        </ul>
+      </section>
+  </div></main>
+</div>
+<div class="view" data-v="adminfb" hidden>
+  <section class="hero"><div class="hi">
+      <div class="date">Admin-Bereich · nur für Onboard Germany</div>
+      <h1>Feedback</h1>
+      <p>Alle Rückmeldungen aus dem Portal, zusammen mit den Meldungen zu veralteten Job-Links. Die E-Mail-Adresse erscheint nur, wenn der Nutzer Rückfragen erlaubt hat. Die Benachrichtigung an Sie enthält nur Art und Link, keine Nachricht und keine Adresse.</p>
+    </div></section>
+  <main class="main"><div class="grid">
+      <section class="card c12">
+        <div class="adm-f">
+          <label>Art <select id="af-type"><option value="">Alle</option><option>Idea</option><option>Missing content</option><option>Something is wrong</option><option>Other</option><option>Job link outdated</option></select></label>
+          <label>Status <select id="af-status"><option value="">Alle</option><option>Neu</option><option>In Arbeit</option><option>Erledigt</option></select></label>
+          <span id="af-count"></span>
+        </div>
+        <table class="adm-t"><thead><tr><th>Datum</th><th>Art</th><th>Nachricht</th><th>Seite</th><th>Nutzer</th><th>Rückfrage</th><th>Status</th></tr></thead><tbody id="af-rows"></tbody></table>
+      </section>
+  </div></main>
+</div>
+<div class="fb-shade" id="fb-shade" hidden></div>
+<aside class="fb-panel" id="fb-panel" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden>
+  <div class="fb-head"><h2 id="fb-title">Send feedback</h2><button type="button" class="fb-x" data-fb-close aria-label="Close">&times;</button></div>
+  <p class="small">Ideas, missing content or something that does not work: we read every message.</p>
+  <fieldset class="fb-types"><legend>What is it about?</legend>
+    <label><input type="radio" name="fb-type" value="Idea" checked><span>Idea</span></label>
+    <label><input type="radio" name="fb-type" value="Missing content"><span>Missing content</span></label>
+    <label><input type="radio" name="fb-type" value="Something is wrong"><span>Something is wrong</span></label>
+    <label><input type="radio" name="fb-type" value="Other"><span>Other</span></label>
+  </fieldset>
+  <label class="fb-l" for="fb-msg">Your message</label>
+  <textarea id="fb-msg" rows="6" maxlength="2000" placeholder="What would help you? What is missing or wrong?"></textarea>
+  <p class="fb-err" id="fb-err" hidden>Please write a short message.</p>
+  <label class="fb-c"><input type="checkbox" id="fb-contact"><span>You may contact me about this by email.</span></label>
+  <p class="fb-page">Page: <span id="fb-page"></span></p>
+  <p class="fb-note">Please do not include documents or personal data such as passport numbers. Your message is linked to your account. More in our privacy policy.</p>
+  <div class="btnrow"><button type="button" class="btn" id="fb-send">Send</button><button type="button" class="btn2" data-fb-close>Cancel</button></div>
+  <p class="fb-proto"><button type="button" class="linkbtn" data-view="adminfb" data-fb-close>Prototype: open admin inbox</button></p>
+</aside><div class="toast" id="toast" hidden></div>
+</div>
+</div>
+<script>
+(function(){
+  function show(v){
+    document.querySelectorAll('.view').forEach(function(el){el.hidden = el.dataset.v !== v;});
+    document.querySelectorAll('.side .nav').forEach(function(n){
+      var p = {reviews:'library',glossary:'library',employersheet:'library',redflags:'library',regulated:'library',missions:'library'}[v] || v;
+      var on = n.dataset.view === p; n.classList.toggle('on', on);
+      if(on) n.setAttribute('aria-current','page'); else n.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  var t;
+  function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(t);t=setTimeout(function(){el.hidden=true;},2600);}
+  /* Brutto-Netto-Schaetzer, Stufe A.
+     PROTOTYP: Werte 2025 als Platzhalter. Vor der Umsetzung durch den Programmablaufplan
+     des BMF (XML) und die Sozialversicherungswerte des Abrechnungsjahres ersetzen und
+     gegen die externe Pruefschnittstelle des BMF testen. */
+  var W = {
+    gfb: 12096, z2: 17443, z3: 68480, z4: 277825,
+    wk: 1230, sa: 36,
+    soliFrei: 19950, soliSatz: 0.055, soliMild: 0.119,
+    kist: 0.09,
+    bbgKv: 66150, bbgRv: 96600,
+    kv: 0.073, kvZus: 0.0125, pv: 0.018, pvKinderlos: 0.006, rv: 0.093, av: 0.013
+  };
+  function tarif(x){
+    x = Math.floor(x);
+    if(x <= W.gfb) return 0;
+    if(x <= W.z2){ var y=(x-W.gfb)/10000; return Math.floor((932.30*y+1400)*y); }
+    if(x <= W.z3){ var z=(x-W.z2)/10000; return Math.floor((176.64*z+2397)*z+1015.13); }
+    if(x <= W.z4) return Math.floor(0.42*x-10911.92);
+    return Math.floor(0.45*x-19246.67);
+  }
+  function rechne(brutto, kl, kirche, kinder){
+    var bKv=Math.min(brutto,W.bbgKv), bRv=Math.min(brutto,W.bbgRv);
+    var kv=bKv*(W.kv+W.kvZus), pv=bKv*(W.pv+(kinder?0:W.pvKinderlos)), rv=bRv*W.rv, av=bRv*W.av;
+    var vorsorge = rv + kv + pv;   /* vereinfachte Vorsorgepauschale */
+    var zve = Math.max(0, brutto - W.wk - W.sa - vorsorge);
+    var lst;
+    if(kl===3) lst = 2*tarif(zve/2);
+    else if(kl===5) lst = Math.max(2*(tarif(zve*1.25)-tarif(zve*0.75)), Math.floor(zve*0.14));
+    else lst = tarif(zve);
+    var frei = kl===3 ? 2*W.soliFrei : W.soliFrei;
+    var soli = lst<=frei ? 0 : Math.min(lst*W.soliSatz, (lst-frei)*W.soliMild);
+    var kist = kirche ? lst*W.kist : 0;
+    var netto = brutto - lst - soli - kist - kv - pv - rv - av;
+    return {brutto:brutto,lst:lst,soli:soli,kist:kist,kv:kv,pv:pv,rv:rv,av:av,netto:netto};
+  }
+  var fmt = new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+  function f(v){ return Math.round(v)===0 ? fmt.format(0) : fmt.format(v); }
+  function npUpdate(){
+    var g=document.getElementById('np-gross'); if(!g) return;
+    var r=rechne(Math.max(0,+g.value||0), +document.getElementById('np-class').value,
+                 document.getElementById('np-church').value==='1', document.getElementById('np-kids').value==='1');
+    var rows=[['Gross salary',r.brutto,'gross'],['Wage tax',-r.lst],['Solidarity surcharge',-r.soli],['Church tax',-r.kist],
+              ['Health insurance',-r.kv],['Long-term care insurance',-r.pv],['Pension insurance',-r.rv],['Unemployment insurance',-r.av],['Net salary',r.netto,'tot']];
+    document.getElementById('np-rows').innerHTML = rows.map(function(x){
+      return '<tr class="'+(x[2]||'')+'"><td>'+x[0]+'</td><td>'+f(x[1])+'</td><td>'+f(x[1]/12)+'</td></tr>';}).join('');
+    document.getElementById('np-month').textContent = fmt.format(r.netto/12);
+    document.getElementById('np-year').textContent = fmt.format(r.netto);
+  }
+  document.addEventListener('input', function(e){ if(e.target.closest('.calc')) npUpdate(); });
+  npUpdate();
+  window.__rechne = rechne;
+  /* Auslandsvertretungen: Daten aus auslandsvertretungen_parsen.py */
+  var MISSIONS = [{"de": "Afghanistan", "en": "Afghanistan", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Kabul", "city_de": "Kabul", "url": "https://afghanistan.diplo.de/af-de"}]}, {"de": "Albanien", "en": "Albania", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Tirana", "city_de": "Tirana", "url": "https://tirana.diplo.de/al-de"}]}, {"de": "Algerien", "en": "Algeria", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Algiers", "city_de": "Algier", "url": "https://algier.diplo.de/dz-de"}]}, {"de": "Angola", "en": "Angola", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Luanda", "city_de": "Luanda", "url": "https://luanda.diplo.de/ao-de"}]}, {"de": "Argentinien", "en": "Argentina", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Buenos Aires", "city_de": "Buenos Aires", "url": "https://buenos-aires.diplo.de/ar-de"}]}, {"de": "Armenien", "en": "Armenia", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Yerevan", "city_de": "Eriwan", "url": "https://eriwan.diplo.de/am-de"}]}, {"de": "Australien", "en": "Australia", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Canberra", "city_de": "Canberra", "url": "https://australien.diplo.de/au-de/ueber-uns/botschaft"}, {"type": "German Consulate General", "type_de": "Deutsches Generalkonsulat", "city": "Sydney", "city_de": "Sydney", "url": "https://australien.diplo.de/au-de/ueber-uns/generalkonsulat-sydn"}]}, {"de": "Aserbaidschan", "en": "Azerbaijan", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Baku", "city_de": "Baku", "url": "https://baku.diplo.de/az-de"}]}, {"de": "Bahrain", "en": "Bahrain", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Manama", "city_de": "Manama", "url": "https://manama.diplo.de/bh-de"}]}, {"de": "Bangladesch", "en": "Bangladesh", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Dhaka", "city_de": "Dhaka", "url": "https://dhaka.diplo.de/bd-de"}]}, {"de": "Belarus", "en": "Belarus", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Minsk", "city_de": "Minsk", "url": "https://minsk.diplo.de/by-de"}]}, {"de": "Belgien", "en": "Belgium", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Brussels", "city_de": "Brüssel", "url": "https://bruessel.diplo.de/be-de"}]}, {"de": "Benin", "en": "Benin", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Cotonou", "city_de": "Cotonou", "url": "https://cotonou.diplo.de/bj-de"}]}, {"de": "Bolivien", "en": "Bolivia", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "La Paz", "city_de": "La Paz", "url": "https://la-paz.diplo.de/bo-de"}]}, {"de": "Bosnien und Herzegowina", "en": "Bosnia and Herzegovina", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Sarajevo", "city_de": "Sarajewo", "url": "https://sarajewo.diplo.de/ba-de"}]}, {"de": "Botsuana", "en": "Botswana", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Gaborone", "city_de": "Gaborone", "url": "https://gaborone.diplo.de/bw-de"}]}, {"de": "Brasilien", "en": "Brazil", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Brasília", "city_de": "Brasilia", "url": "https://brasil.diplo.de/br-de/vertretungen/botschaft"}, {"type": "German Consulate General", "type_de": "Deutsches Generalkonsulat", "city": "Porto Alegre", "city_de": "Porto Alegre", "url": "https://brasil.diplo.de/br-de/vertretungen/gkportoalegre"}, {"type": "German Consulate General", "type_de": "Deutsches Generalkonsulat", "city": "Recife", "city_de": "Recife", "url": "https://brasil.diplo.de/br-de/vertretungen/gkrecife"}, {"type": "German Consulate General", "type_de": "Deutsches Generalkonsulat", "city": "Rio de Janeiro", "city_de": "Rio de Janeiro", "url": "https://brasil.diplo.de/br-de/vertretungen/rio"}, {"type": "German Consulate General", "type_de": "Deutsches Generalkonsulat", "city": "São Paulo", "city_de": "Sao Paulo", "url": "https://brasil.diplo.de/br-de/vertretungen/gksaopaulo"}]}, {"de": "Brunei Darussalam", "en": "Brunei Darussalam", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Bandar Seri Begawan", "city_de": "Bandar Seri Begawan", "url": "https://bandar-seri-begawan.diplo.de/bn-de"}]}, {"de": "Ägypten", "en": "Egypt", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Cairo", "city_de": "Kairo", "url": "https://kairo.diplo.de/eg-de"}]}, {"de": "Äthiopien", "en": "Ethiopia", "missions": [{"type": "German Embassy", "type_de": "Deutsche Botschaft", "city": "Addis Ababa", "city_de": "Addis Abeba", "url": "https://addis-abeba.diplo.de/et-de"}]}];
+  function norm(t){ return (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function mRender(){
+    var q = norm((document.getElementById('m-q')||{}).value || '').trim();
+    var out = [], n = 0;
+    MISSIONS.forEach(function(c){
+      var landHit = !q || norm(c.en).indexOf(q)>=0 || norm(c.de).indexOf(q)>=0;
+      var ms = c.missions.filter(function(m){ return landHit || norm(m.city).indexOf(q)>=0 || norm(m.city_de).indexOf(q)>=0; });
+      if(!ms.length) return;
+      n += ms.length;
+      out.push('<div class="mc"><div class="cn">'+esc(c.en)+(c.de!==c.en?'<small>'+esc(c.de)+'</small>':'')+'</div><ul>'+
+        ms.map(function(m){ return '<li><span>'+esc(m.type)+' '+esc(m.city)+'</span><a href="'+esc(m.url)+'" target="_blank" rel="noopener">Website</a></li>'; }).join('')+'</ul></div>');
+    });
+    var list=document.getElementById('m-list'); if(!list) return;
+    list.innerHTML = out.length ? out.join('') : '<p class="mempty">No mission found. Try the English or German name of the country.</p>';
+    document.getElementById('m-count').textContent = n + (n===1?' mission':' missions') + (q? ' found' : ' in the list');
+  }
+  document.addEventListener('input', function(e){ if(e.target.id==='m-q') mRender(); });
+  mRender();
+
+  document.addEventListener('input', function(e){
+    if(e.target.id!=='g-q') return;
+    var q = norm(e.target.value).trim(), hit = 0;
+    document.querySelectorAll('#g-list .gl').forEach(function(r){
+      var on = !q || norm(r.textContent).indexOf(q)>=0; r.hidden = !on; if(on) hit++;
+    });
+    document.getElementById('g-empty').hidden = hit>0;
+  });
+
+  /* Feedback */
+  var FB = [
+    {d:'29.11.2026', t:'Missing content', m:'Please add a list of companies in Bavaria that hire nurses.', p:'Companies', u:'Rahul M.', e:'rahul.m@example.com', c:true, s:'Neu'},
+    {d:'28.11.2026', t:'Job link outdated', m:'Link leads to a closed position.', p:'Jobs for internationals', u:'Lena P.', e:'lena.p@example.com', c:false, s:'In Arbeit'},
+    {d:'26.11.2026', t:'Idea', m:'A checklist for the first week after arrival would be great.', p:'From offer to first day', u:'Carlos D.', e:'carlos.d@example.com', c:true, s:'Erledigt'}
+  ];
+  function fbOpen(type){
+    var vw = document.querySelector('.view:not([hidden])'), h = vw && vw.querySelector('h1');
+    document.getElementById('fb-page').textContent = (!vw || vw.dataset.v==='overview' || !h) ? 'Overview' : h.textContent;
+    var r = document.querySelector('input[name="fb-type"][value="'+(type==='missing'?'Missing content':'Idea')+'"]'); if(r) r.checked = true;
+    document.getElementById('fb-err').hidden = true;
+    document.getElementById('fb-shade').hidden = false; document.getElementById('fb-panel').hidden = false;
+    setTimeout(function(){ document.getElementById('fb-msg').focus(); }, 30);
+  }
+  function fbClose(){ document.getElementById('fb-shade').hidden = true; document.getElementById('fb-panel').hidden = true; }
+  function afRender(){
+    var tb = document.getElementById('af-rows'); if(!tb) return;
+    var ft = document.getElementById('af-type').value, fs = document.getElementById('af-status').value;
+    var rows = FB.map(function(f,i){return [f,i];}).filter(function(x){ return (!ft||x[0].t===ft)&&(!fs||x[0].s===fs); });
+    tb.innerHTML = rows.map(function(x){ var f=x[0];
+      return '<tr class="'+(f.s==='Neu'?'neu':'')+'"><td>'+f.d+'</td><td>'+esc(f.t)+'</td><td class="msg">'+esc(f.m)+'</td><td>'+esc(f.p)+'</td><td>'+esc(f.u)+'</td><td>'+(f.c?'<a class="mail" href="mailto:'+esc(f.e)+'?subject='+encodeURIComponent('Your feedback to Onboard Germany')+'">'+esc(f.e)+'</a><a class="reply" href="mailto:'+esc(f.e)+'?subject='+encodeURIComponent('Your feedback to Onboard Germany')+'">Antworten</a>':'<span class="nocontact">nicht erlaubt</span>')+'</td><td><select data-af="'+x[1]+'"><option'+(f.s==='Neu'?' selected':'')+'>Neu</option><option'+(f.s==='In Arbeit'?' selected':'')+'>In Arbeit</option><option'+(f.s==='Erledigt'?' selected':'')+'>Erledigt</option></select></td></tr>'; }).join('');
+    document.getElementById('af-count').textContent = rows.length + ' Einträge · ' + FB.filter(function(f){return f.s==='Neu';}).length + ' neu';
+  }
+  document.addEventListener('change', function(e){
+    if(e.target.dataset && e.target.dataset.af!==undefined){ FB[+e.target.dataset.af].s = e.target.value; afRender(); }
+    if(e.target.id==='af-type'||e.target.id==='af-status') afRender();
+  });
+  document.addEventListener('input', function(e){ if(e.target.id==='fb-msg' && e.target.value.trim()) document.getElementById('fb-err').hidden = true; });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !document.getElementById('fb-panel').hidden) fbClose(); });
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-feedback]');
+    if(o){ e.preventDefault(); e.stopPropagation(); fbOpen(o.dataset.type); return; }
+    if(e.target.closest('[data-fb-close]') || e.target.id==='fb-shade'){ fbClose(); }
+    if(e.target.id==='fb-send'){
+      var m = document.getElementById('fb-msg').value.trim();
+      if(!m){ document.getElementById('fb-err').hidden = false; return; }
+      FB.unshift({d:'01.12.2026', t:document.querySelector('input[name="fb-type"]:checked').value, m:m,
+                  p:document.getElementById('fb-page').textContent, u:'Amina R.', e:'amina.rahman@example.com', c:document.getElementById('fb-contact').checked, s:'Neu'});
+      document.getElementById('fb-msg').value=''; document.getElementById('fb-contact').checked=false;
+      fbClose(); afRender(); toast('Thank you. Your feedback has reached us.');
+    }
+  }, true);
+  afRender();
+
+  function depFmt(d){ return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+  function depUpdate(){
+    var inp=document.getElementById('dep-date'); if(!inp) return;
+    var off={}; document.querySelectorAll('.chip').forEach(function(c){ off[c.dataset.c] = !c.classList.contains('on'); });
+    var all=0, done=0, base = inp.value ? new Date(inp.value+'T12:00:00') : null;
+    document.querySelectorAll('.dgrp').forEach(function(g){
+      var n=0, d=0;
+      g.querySelectorAll('.di').forEach(function(li){
+        var hide = li.dataset.cond && off[li.dataset.cond]; li.hidden = !!hide;
+        if(!hide){ n++; if(li.classList.contains('done')) d++; }
+      });
+      g.hidden = n===0; all+=n; done+=d;
+      g.querySelector('.dcount').textContent = d+' of '+n;
+      var days=+g.dataset.days;
+      if(base){ var x=new Date(base); x.setDate(x.getDate()-days);
+        g.querySelector('.ddate').textContent = days ? 'by '+depFmt(x) : depFmt(x); }
+    });
+    document.getElementById('dep-all').textContent=all;
+    document.getElementById('dep-done').textContent=done;
+    document.getElementById('dep-bar').style.width = all ? Math.round(done/all*100)+'%' : '0';
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('.dbox');
+    if(b){ var li=b.closest('.di'); li.classList.toggle('done'); b.setAttribute('aria-pressed', li.classList.contains('done')); depUpdate(); return; }
+    var c=e.target.closest('.chip');
+    if(c){ c.classList.toggle('on'); c.setAttribute('aria-pressed', c.classList.contains('on')); depUpdate(); }
+  });
+  document.addEventListener('input', function(e){ if(e.target.id==='dep-date') depUpdate(); });
+  depUpdate();
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-view]');
+    if(a){e.preventDefault(); show(a.dataset.view); return;}
+    var b = e.target.closest('[data-toast]');
+    if(b){e.preventDefault(); toast(b.dataset.toast); return;}
+    var o = e.target.closest('.opt,.topic,.coach');
+    if(o){o.parentNode.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); return;}
+    var c = e.target.closest('.consent');
+    if(c){c.classList.toggle('on'); return;}
+    var l = e.target.closest('a[href="#"]');
+    if(l){e.preventDefault(); toast('In the prototype, Overview, Find your route, Salary and net pay, Library, Before you leave and 1:1 Job coaching are clickable.');}
+  });
+})();
+</script>
+</body>
+</html>

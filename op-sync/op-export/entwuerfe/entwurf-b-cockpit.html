@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate portal · Entwurf B: Cockpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Spectral:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F44;--navy2:#13294F;--cream:#FFFCF3;--sand:#F5F1E6;--teal:#49E2E2;--teal-soft:#DDF9F9;--grey:#5A6473;--line:#E2E6EC;--line2:#D8D3C4;--side:#AEB8C8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--navy);font-family:'Inter',system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.5}
+a{color:var(--navy)}
+button{font-family:inherit;color:var(--navy);cursor:pointer}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+
+/* Dunkle Seitenleiste */
+.side{background:var(--navy);color:#fff;padding:26px 0 30px}
+.sidein{position:sticky;top:0}
+.brand{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:20px;line-height:1.1;padding:0 24px 30px}
+.brand span{display:block;font:600 10px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-top:4px}
+.grp{font:600 11px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--side);padding:22px 24px 6px}
+.nav{display:flex;align-items:center;gap:12px;padding:9px 24px 9px 21px;border-left:3px solid transparent;color:#E8ECF2;text-decoration:none;font-size:15px;font-weight:400;min-height:40px}
+.nav svg{flex:0 0 18px;color:var(--side)}
+.nav:hover{background:var(--navy2)}
+.nav.on{border-left-color:var(--teal);background:var(--navy2);color:#fff;font-weight:500}
+.nav.on svg{color:var(--teal)}
+.nav .lk{margin-left:auto;font:600 10px 'Inter',sans-serif;letter-spacing:1px;color:var(--side);border:1px solid #3A4C6E;padding:1px 5px}
+.nav .badge{margin-left:auto;background:var(--teal);color:var(--navy);font:600 11px 'Inter',sans-serif;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+
+/* Kopfleiste */
+.bar{display:flex;align-items:center;gap:20px;padding:16px 40px;border-bottom:1px solid var(--line2);background:var(--cream)}
+.search{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:#fff;padding:0 14px;min-height:44px;color:var(--grey);font-size:15px}
+.bar .sp{flex:1}
+.pill{font:600 12px 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--navy);padding:6px 10px}
+.up{font-weight:500;font-size:15px;text-underline-offset:3px}
+.lang{font-size:14px}.lang b{font-weight:600;border-bottom:2px solid var(--teal)}
+.ini{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--teal-soft);font-weight:600}
+
+/* Inhalt */
+.main{padding:40px 40px 100px;max-width:1320px}
+.hi{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.date{font:600 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+h1{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:38px;line-height:1.15;margin:0}
+.hi p{margin:6px 0 0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.card{background:var(--cream);border:1px solid var(--line2);padding:26px 28px 28px}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c12{grid-column:span 12}.c6{grid-column:span 6}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.ch h2{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:22px;margin:0}
+.ch a,.ch span{font-size:14px;color:var(--grey)}
+.ch a{color:var(--navy);font-weight:500;text-underline-offset:3px}
+
+/* Heute */
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0;padding-top:4px}
+.box{width:22px;height:22px;border:2px solid var(--navy);margin-top:2px;background:#fff}
+.todo .t{font-weight:500;font-size:16px}
+.todo .d{font-size:14px;color:var(--grey);margin-top:2px}
+.tag{font:600 11px 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1px solid var(--line2)}
+.tag.late{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag.today{background:var(--teal);border-color:var(--teal)}
+.act{margin-top:4px;display:flex;gap:16px;font-size:14px}
+.act a{font-weight:500;text-underline-offset:3px}
+
+/* Profilstand */
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.ring{display:flex;align-items:center;gap:14px;text-decoration:none}
+.ring svg{flex:0 0 64px}
+.ring .n{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:20px;line-height:1}
+.ring .l{font-size:14px;color:var(--grey);margin-top:3px}
+.hint{font-size:14px;border-left:3px solid var(--teal);padding-left:12px;margin:24px 0 0}
+
+/* Bewerbungs-Pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.col{background:var(--sand);padding:14px 14px 16px;min-height:150px}
+.col h3{font:600 12px 'Inter',sans-serif;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 12px;display:flex;justify-content:space-between}
+.col h3 b{font-weight:600;color:var(--grey)}
+.job{background:var(--cream);border:1px solid var(--line2);padding:10px 12px;font-size:14px;margin-bottom:8px}
+.job strong{display:block;font-weight:600;font-size:14px}
+.job span{color:var(--grey)}
+.job.due{border-left:3px solid var(--navy)}
+.empty{font-size:14px;color:var(--grey);border:1px dashed var(--line2);padding:12px;text-align:center}
+.limit{font-size:14px;color:var(--grey);margin-top:16px}
+
+/* Plus-Bereich */
+.locked{position:relative;overflow:hidden}
+.rows{filter:blur(3px);opacity:.6;pointer-events:none;user-select:none}
+.rows div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.over{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.over p{margin:0 0 16px;max-width:400px;font-size:16px}
+.btn{background:var(--teal);border:0;font:600 15px 'Inter',sans-serif;padding:12px 20px;min-height:46px}
+.guides{list-style:none;margin:0;padding:0}
+.guides li{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.guides li:first-child{border-top:0;padding-top:0}
+.guides a{font-weight:500;text-decoration:none}
+.guides span{color:var(--grey);font-size:14px;white-space:nowrap}
+.field{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.field button{background:#fff;border:1px solid var(--navy);font:500 14px 'Inter',sans-serif;padding:7px 12px}
+
+@media (max-width:1100px){.c8,.c4,.c6{grid-column:span 12}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.app{grid-template-columns:1fr}.side{display:none}.bar,.main{padding-left:20px;padding-right:20px}.search{display:none}.pipe{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<nav class="side" aria-label="Portal">
+  <div class="brand">Onboard Germany<span>Candidate portal</span></div>
+  <a class="nav on" href="#" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</a>
+  <div class="grp">Get started</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>CV and cover letter</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>LinkedIn and XING</a>
+  <div class="grp">Job search</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg>Applications<span class="badge">2</span></a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Jobs for internationals<span class="lk">PLUS</span></a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19"/><path d="M12 9h8v12"/></svg>Companies<span class="lk">PLUS</span></a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Job boards</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5 6-5s5.5 1.5 6 5M15 15c3 0 5 1.5 6 4"/></svg>Recruitment agencies</a>
+  <div class="grp">Preparation</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v8H4V4h11"/></svg>Visa checklist</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>German for the job</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3"/></svg>Interview and guide</a>
+  <div class="grp">Job found</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Employment contract</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h14M13 6l6 6-6 6"/></svg>From offer to first day</a>
+  <div class="grp">Your account</div>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13"/><path d="M2 10h20"/></svg>Plan and billing</a>
+  <a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Account settings</a>
+</nav>
+
+<div>
+  <header class="bar">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search guides, job boards, agencies</div>
+    <div class="sp"></div>
+    <span class="pill">Free plan</span>
+    <a class="up" href="#">Upgrade</a>
+    <span class="lang"><b>EN</b> · DE</span>
+    <span class="ini" title="Amina Rahman">A</span>
+  </header>
+
+  <main class="main">
+    <div class="hi">
+      <div>
+        <div class="date">Saturday, 3 October 2026</div>
+        <h1>Good morning, Amina</h1>
+        <p>Two follow-ups are waiting. After that, your CV is the most useful next step.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <section class="card c8">
+        <div class="ch"><h2>Today</h2><span>3 tasks</span></div>
+        <ul class="todo">
+          <li><span class="box" aria-hidden="true"></span>
+            <div><div class="t">Follow up with Beispiel Software AG</div><div class="d">Backend Developer (Java), Munich · applied 22 Sep</div>
+              <div class="act"><a href="#">Write follow-up</a><a href="#">Got an answer</a></div></div>
+            <span class="tag late">Since 1 Oct</span></li>
+          <li><span class="box" aria-hidden="true"></span>
+            <div><div class="t">Follow up with Beispiel Klinikum</div><div class="d">Biomedical Engineer, Cologne · applied 25 Sep</div>
+              <div class="act"><a href="#">Write follow-up</a><a href="#">Got an answer</a></div></div>
+            <span class="tag today">Today</span></li>
+          <li><span class="box" aria-hidden="true"></span>
+            <div><div class="t">Bring your CV into German format</div><div class="d">2 of 10 points done · next: professional email address</div>
+              <div class="act"><a href="#">Open CV checklist</a></div></div>
+            <span class="tag">Get started</span></li>
+        </ul>
+      </section>
+
+      <section class="card c4">
+        <div class="ch"><h2>Your profile</h2></div>
+        <div class="rings">
+          <a class="ring" href="#"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#E2E6EC" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#49E2E2" stroke-width="7" stroke-dasharray="32.7 163.4" transform="rotate(-90 32 32)"/></svg><div><div class="n">2/10</div><div class="l">CV</div></div></a>
+          <a class="ring" href="#"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#E2E6EC" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#49E2E2" stroke-width="7" stroke-dasharray="25.8 163.4" transform="rotate(-90 32 32)"/></svg><div><div class="n">3/19</div><div class="l">LinkedIn</div></div></a>
+          <a class="ring" href="#"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#E2E6EC" stroke-width="7"/></svg><div><div class="n">0/15</div><div class="l">XING, optional</div></div></a>
+          <a class="ring" href="#"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#E2E6EC" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#49E2E2" stroke-width="7" stroke-dasharray="81.7 163.4" transform="rotate(-90 32 32)"/></svg><div><div class="n">3/6</div><div class="l">Visa documents</div></div></a>
+        </div>
+        <p class="hint">Visa route: Opportunity Card. Not sure? Use the Visa Check on our website.</p>
+      </section>
+
+      <section class="card c12">
+        <div class="ch"><h2>Applications</h2><a href="#">Open tracker</a></div>
+        <div class="pipe">
+          <div class="col"><h3>Planned <b>1</b></h3><div class="job"><strong>Beispiel Maschinenbau KG</strong><span>Project Engineer · Stuttgart</span></div></div>
+          <div class="col"><h3>Applied <b>2</b></h3><div class="job due"><strong>Beispiel Software AG</strong><span>Follow up overdue</span></div><div class="job due"><strong>Beispiel Klinikum</strong><span>Follow up today</span></div></div>
+          <div class="col"><h3>Interview <b>1</b></h3><div class="job"><strong>Beispiel Logistik GmbH</strong><span>7 Oct · Hamburg</span></div></div>
+          <div class="col"><h3>Offer <b>0</b></h3><div class="empty">No offer yet</div></div>
+          <div class="col"><h3>Closed <b>0</b></h3><div class="empty">Nothing here</div></div>
+        </div>
+        <p class="limit">4 of 10 applications used on the Free plan.</p>
+      </section>
+
+      <section class="card c6 locked">
+        <div class="ch"><h2>New jobs for internationals</h2><span>Plus</span></div>
+        <div class="rows" aria-hidden="true">
+          <div><span>Mechanical Engineer · Munich</span><span>English OK</span></div>
+          <div><span>Data Engineer · Berlin</span><span>Relocation</span></div>
+          <div><span>Registered Nurse · Hamburg</span><span>Visa support</span></div>
+          <div><span>Project Engineer · Stuttgart</span><span>English OK</span></div>
+        </div>
+        <div class="over">
+          <p>Current jobs and companies that hire internationals, filtered by your field. Included in Plus.</p>
+          <button class="btn">See plans</button>
+        </div>
+      </section>
+
+      <section class="card c6">
+        <div class="ch"><h2>Read next</h2></div>
+        <ul class="guides">
+          <li><a href="#">The German CV: what employers expect</a><span>Guide</span></li>
+          <li><a href="#">Preparing for a job interview in Germany</a><span>Guide</span></li>
+          <li><a href="#">Employment contract: typical terms explained</a><span>Guide</span></li>
+        </ul>
+        <p class="hint" style="margin-top:22px">Which field do you work in? We use it to filter jobs and companies for you.</p>
+        <div class="field"><button>IT</button><button>Engineering</button><button>Nursing and care</button><button>Healthcare, other</button><button>Logistics</button></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,297 @@
+[
+ {
+  "de": "Afghanistan",
+  "en": "Afghanistan",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Kabul",
+    "city_de": "Kabul",
+    "url": "https://afghanistan.diplo.de/af-de"
+   }
+  ]
+ },
+ {
+  "de": "Albanien",
+  "en": "Albania",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Tirana",
+    "city_de": "Tirana",
+    "url": "https://tirana.diplo.de/al-de"
+   }
+  ]
+ },
+ {
+  "de": "Algerien",
+  "en": "Algeria",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Algiers",
+    "city_de": "Algier",
+    "url": "https://algier.diplo.de/dz-de"
+   }
+  ]
+ },
+ {
+  "de": "Angola",
+  "en": "Angola",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Luanda",
+    "city_de": "Luanda",
+    "url": "https://luanda.diplo.de/ao-de"
+   }
+  ]
+ },
+ {
+  "de": "Argentinien",
+  "en": "Argentina",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Buenos Aires",
+    "city_de": "Buenos Aires",
+    "url": "https://buenos-aires.diplo.de/ar-de"
+   }
+  ]
+ },
+ {
+  "de": "Armenien",
+  "en": "Armenia",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Yerevan",
+    "city_de": "Eriwan",
+    "url": "https://eriwan.diplo.de/am-de"
+   }
+  ]
+ },
+ {
+  "de": "Australien",
+  "en": "Australia",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Canberra",
+    "city_de": "Canberra",
+    "url": "https://australien.diplo.de/au-de/ueber-uns/botschaft"
+   },
+   {
+    "type": "German Consulate General",
+    "type_de": "Deutsches Generalkonsulat",
+    "city": "Sydney",
+    "city_de": "Sydney",
+    "url": "https://australien.diplo.de/au-de/ueber-uns/generalkonsulat-sydn"
+   }
+  ]
+ },
+ {
+  "de": "Aserbaidschan",
+  "en": "Azerbaijan",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Baku",
+    "city_de": "Baku",
+    "url": "https://baku.diplo.de/az-de"
+   }
+  ]
+ },
+ {
+  "de": "Bahrain",
+  "en": "Bahrain",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Manama",
+    "city_de": "Manama",
+    "url": "https://manama.diplo.de/bh-de"
+   }
+  ]
+ },
+ {
+  "de": "Bangladesch",
+  "en": "Bangladesh",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Dhaka",
+    "city_de": "Dhaka",
+    "url": "https://dhaka.diplo.de/bd-de"
+   }
+  ]
+ },
+ {
+  "de": "Belarus",
+  "en": "Belarus",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Minsk",
+    "city_de": "Minsk",
+    "url": "https://minsk.diplo.de/by-de"
+   }
+  ]
+ },
+ {
+  "de": "Belgien",
+  "en": "Belgium",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Brussels",
+    "city_de": "Brüssel",
+    "url": "https://bruessel.diplo.de/be-de"
+   }
+  ]
+ },
+ {
+  "de": "Benin",
+  "en": "Benin",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Cotonou",
+    "city_de": "Cotonou",
+    "url": "https://cotonou.diplo.de/bj-de"
+   }
+  ]
+ },
+ {
+  "de": "Bolivien",
+  "en": "Bolivia",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "La Paz",
+    "city_de": "La Paz",
+    "url": "https://la-paz.diplo.de/bo-de"
+   }
+  ]
+ },
+ {
+  "de": "Bosnien und Herzegowina",
+  "en": "Bosnia and Herzegovina",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Sarajevo",
+    "city_de": "Sarajewo",
+    "url": "https://sarajewo.diplo.de/ba-de"
+   }
+  ]
+ },
+ {
+  "de": "Botsuana",
+  "en": "Botswana",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Gaborone",
+    "city_de": "Gaborone",
+    "url": "https://gaborone.diplo.de/bw-de"
+   }
+  ]
+ },
+ {
+  "de": "Brasilien",
+  "en": "Brazil",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Brasília",
+    "city_de": "Brasilia",
+    "url": "https://brasil.diplo.de/br-de/vertretungen/botschaft"
+   },
+   {
+    "type": "German Consulate General",
+    "type_de": "Deutsches Generalkonsulat",
+    "city": "Porto Alegre",
+    "city_de": "Porto Alegre",
+    "url": "https://brasil.diplo.de/br-de/vertretungen/gkportoalegre"
+   },
+   {
+    "type": "German Consulate General",
+    "type_de": "Deutsches Generalkonsulat",
+    "city": "Recife",
+    "city_de": "Recife",
+    "url": "https://brasil.diplo.de/br-de/vertretungen/gkrecife"
+   },
+   {
+    "type": "German Consulate General",
+    "type_de": "Deutsches Generalkonsulat",
+    "city": "Rio de Janeiro",
+    "city_de": "Rio de Janeiro",
+    "url": "https://brasil.diplo.de/br-de/vertretungen/rio"
+   },
+   {
+    "type": "German Consulate General",
+    "type_de": "Deutsches Generalkonsulat",
+    "city": "São Paulo",
+    "city_de": "Sao Paulo",
+    "url": "https://brasil.diplo.de/br-de/vertretungen/gksaopaulo"
+   }
+  ]
+ },
+ {
+  "de": "Brunei Darussalam",
+  "en": "Brunei Darussalam",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Bandar Seri Begawan",
+    "city_de": "Bandar Seri Begawan",
+    "url": "https://bandar-seri-begawan.diplo.de/bn-de"
+   }
+  ]
+ },
+ {
+  "de": "Ägypten",
+  "en": "Egypt",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Cairo",
+    "city_de": "Kairo",
+    "url": "https://kairo.diplo.de/eg-de"
+   }
+  ]
+ },
+ {
+  "de": "Äthiopien",
+  "en": "Ethiopia",
+  "missions": [
+   {
+    "type": "German Embassy",
+    "type_de": "Deutsche Botschaft",
+    "city": "Addis Ababa",
+    "city_de": "Addis Abeba",
+    "url": "https://addis-abeba.diplo.de/et-de"
+   }
+  ]
+ }
+]
